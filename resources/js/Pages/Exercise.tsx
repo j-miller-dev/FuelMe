@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
 import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ExerciseMuscles } from '@/components/lifting/MuscleMap'
 import AppLayout from '@/layouts/AppLayout'
 import { Button } from '@/components/ui/button'
 
@@ -14,7 +15,7 @@ interface Note { id: number; kind: Kind; body: string; date: string }
 type Kind = 'cue' | 'worked' | 'note'
 interface Card { id: number; title: string; source: string; stance: string; body: string }
 interface Exercise {
-  id: string; title: string; muscle: string | null; step: { kg: number; custom: boolean }; records: Records | null
+  id: string; title: string; muscle: string | null; secondary: string[]; step: { kg: number; custom: boolean }; records: Records | null
   status: { status: 'not_enough_data' | 'progressing' | 'holding' | 'stalled' | 'down'; sessions: number; latest_e1rm: number | null; best_e1rm: number | null } | null
   trend: { date: string; e1rm: number }[]; beat_the_log: { kg: number; reps: number; label: string }[]
   recent: { date: string; deload: boolean; sets: SetRow[] }[]; notes: Note[]; principles: Card[]
@@ -114,6 +115,7 @@ export default function ExercisePage({ exercise: e }: { exercise: Exercise }) {
           {e.muscle ? <p className="text-xs text-muted capitalize">{e.muscle.replace(/_/g, ' ')}</p> : null}
         </div>
       </header>
+      <ExerciseMuscles primary={e.muscle} secondary={e.secondary ?? []} />
 
       {r ? (
         <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Records">

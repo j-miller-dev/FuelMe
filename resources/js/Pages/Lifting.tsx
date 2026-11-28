@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
+import { WeekMuscles } from '@/components/lifting/MuscleMap'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import AppLayout from '@/layouts/AppLayout'
 import { Button } from '@/components/ui/button'
@@ -139,6 +140,7 @@ export default function Lifting({ connection, data, insights, ramp, rampNow, tod
 
           <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Weekly sets">
             <h2 className="font-semibold">Hard sets this week</h2>
+            <WeekMuscles sets={data?.weekly_sets.this_week ?? {}} />
             {sets.length ? <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">{sets.map(([m, n]) => <li key={m} className="flex justify-between"><span className="capitalize">{m.replace(/_/g, ' ')}</span><span>{n}</span></li>)}</ul> : <p className="mt-1 text-sm text-muted">Nothing logged this week yet.</p>}
             <p className="mt-2 text-xs text-muted">Working sets only (warm-ups left out). A secondary muscle counts half, a rule of thumb. FUEL does not judge your volume: HIT and higher-volume plans differ on purpose.</p>
           </section>

@@ -79,7 +79,7 @@ class LiftsService
         $cards = $this->principles->search($user, trim($title . ' ' . str_replace('_', ' ', (string) $muscle)), 3);
 
         return [
-            'id' => $id, 'title' => $title, 'muscle' => $muscle, 'step' => $this->progression->step($this->progression->context($user), $id, $title),
+            'id' => $id, 'title' => $title, 'muscle' => $muscle, 'secondary' => $tpl ? (array) (json_decode((string) $tpl->secondary, true) ?: []) : [], 'step' => $this->progression->step($this->progression->context($user), $id, $title),
             'records' => $rec,
             'status' => $status ? ['status' => $status['status'], 'sessions' => $status['sessions'], 'latest_e1rm' => $status['latest'], 'best_e1rm' => $status['best']] : null,
             'trend' => array_map(fn ($x) => ['date' => $x['date'], 'e1rm' => $x['e1rm']], array_slice($h, -20)),
