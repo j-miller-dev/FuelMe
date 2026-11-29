@@ -1,13 +1,16 @@
 /// <reference lib="webworker" />
 import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching'
 import { registerRoute, setCatchHandler } from 'workbox-routing'
-import { NetworkFirst } from 'workbox-strategies'
+import { CacheFirst, NetworkFirst } from 'workbox-strategies'
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> }
 
 // App shell: hashed JS/CSS/fonts are precached, so cold start is fast and works with a flaky connection.
 precacheAndRoute(self.__WB_MANIFEST)
 cleanupOutdatedCaches()
+
+// Exercise pictures: hashed, never change, not personal. Cache after first view so they show in the gym with no signal.
+registerRoute(({ request, url }) => request.method === 'GET' && request.destination === 'image' && url.origin === self.location.origin && url.pathname.startsWith('/build/assets/'), new CacheFirst({ cacheName: 'exercise-art' }))
 
 // OFFLINE READING. Pages are per-user, so the network always wins when it answers; the last good copy is only the fallback when it does not
 // (airplane mode, a tunnel, a gym basement). Cached copies stay on this device and are cleared when you sign out.

@@ -22,6 +22,14 @@ export default function About({ counts }: { counts: { afcd: number; off: number;
         <p className="mt-2 text-sm">Contains information from Open Food Facts, made available under the Open Database Licence (ODbL). Individual contents are under the Database Contents Licence. Product data is contributed by volunteers, so rows marked “check” may be wrong; compare with the pack.</p>
       </section>
 
+      <section className="mb-6 rounded-xl bg-surface p-4" aria-labelledby="repdb">
+        <h2 id="repdb" className="font-semibold">Exercise illustrations</h2>
+        <p className="mt-2 text-sm">
+          <a href="https://repdb.co" target="_blank" rel="noopener nofollow" className="text-accent underline">Exercise data by RepDB (repdb.co)</a>
+        </p>
+        <p className="mt-1 text-xs text-muted">The exercise pictures and “how it is done” text come from the RepDB free tier. Each Hevy exercise is matched to a picture by a hand-made list; where nothing matches closely, no picture is shown. This is general information, not medical advice.</p>
+      </section>
+
       <section className="mb-8 rounded-xl bg-surface p-4" aria-labelledby="own">
         <h2 id="own" className="font-semibold">Your own foods</h2>
         <p className="mt-1 text-sm text-muted">{counts.user.toLocaleString('en-AU')} foods and meals you created. They rank above everything else in search.</p>

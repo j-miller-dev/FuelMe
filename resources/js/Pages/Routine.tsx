@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react'
 import { ArrowLeft } from 'lucide-react'
+import { ExerciseThumb } from '@/components/lifting/ExerciseArt'
 import AppLayout from '@/layouts/AppLayout'
 import NextTime, { type Next, type Projection, type StepInfo } from '@/components/lifting/NextTime'
 
@@ -78,9 +79,12 @@ export default function RoutinePage({ routine: r }: { routine: Routine }) {
         {r.exercises.map((e) => (
           <li key={e.index} className="rounded-2xl bg-surface p-4">
             <div className="flex items-start justify-between gap-2">
-              <div>
+              <div className="flex items-center gap-3">
+                <ExerciseThumb title={e.title} />
+                <div>
                 {e.linkable ? <Link href={`/lifting/exercise/${encodeURIComponent(e.template_id)}`} className="font-medium underline decoration-raised underline-offset-4">{e.title}</Link> : <span className="font-medium">{e.title}</span>}
                 <p className="text-xs text-muted capitalize">{e.muscle ? e.muscle.replace(/_/g, ' ') : ''}{e.superset ? `${e.muscle ? ' · ' : ''}superset ${e.superset}` : ''}</p>
+                </div>
               </div>
               <span className="flex flex-col items-end gap-1 text-xs">
                 {e.has_new ? <span className="rounded-full bg-accent px-2 py-0.5 font-medium text-canvas">New PR</span> : null}

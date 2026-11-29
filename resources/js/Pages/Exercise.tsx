@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
 import { ArrowLeft, Trash2 } from 'lucide-react'
+import { ExerciseArt } from '@/components/lifting/ExerciseArt'
 import { ExerciseMuscles } from '@/components/lifting/MuscleMap'
 import AppLayout from '@/layouts/AppLayout'
 import { Button } from '@/components/ui/button'
@@ -115,6 +116,7 @@ export default function ExercisePage({ exercise: e }: { exercise: Exercise }) {
           {e.muscle ? <p className="text-xs text-muted capitalize">{e.muscle.replace(/_/g, ' ')}</p> : null}
         </div>
       </header>
+      <ExerciseArt title={e.title} />
       <ExerciseMuscles primary={e.muscle} secondary={e.secondary ?? []} />
 
       {r ? (

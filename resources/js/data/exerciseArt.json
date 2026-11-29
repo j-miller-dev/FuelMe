@@ -1,0 +1,739 @@
+{
+ "bench press barbell": {
+  "id": "bench-press",
+  "name": "Barbell Bench Press",
+  "tier": "e",
+  "how": "A compound pushing movement that targets the chest, shoulders, and triceps.",
+  "imgs": [
+   "bench-press-start.webp",
+   "bench-press-peak.webp"
+  ]
+ },
+ "bench press dumbbell": {
+  "id": "db-bench-press",
+  "name": "Dumbbell Bench Press",
+  "tier": "e",
+  "how": "A compound chest exercise using dumbbells, allowing a greater range of motion than the barbell bench press.",
+  "imgs": [
+   "db-bench-press-start.webp",
+   "db-bench-press-peak.webp"
+  ]
+ },
+ "bench press smith machine": {
+  "id": "smith-machine-bench-press",
+  "name": "Smith Machine Bench Press",
+  "tier": "e",
+  "how": "A bench press variation in the Smith machine, where the guided bar path adds stability for the chest.",
+  "imgs": [
+   "smith-machine-bench-press-start.webp",
+   "smith-machine-bench-press-peak.webp"
+  ]
+ },
+ "bench press close grip barbell": {
+  "id": "close-grip-bench-press",
+  "name": "Close-Grip Bench Press",
+  "tier": "e",
+  "how": "A bench press variation with a narrow grip that shifts the emphasis to the triceps.",
+  "imgs": [
+   "close-grip-bench-press-start.webp",
+   "close-grip-bench-press-peak.webp"
+  ]
+ },
+ "bent over row barbell": {
+  "id": "barbell-row",
+  "name": "Bent-Over Barbell Row",
+  "tier": "e",
+  "how": "A compound pulling movement that targets the upper and middle back.",
+  "imgs": [
+   "barbell-row-start.webp",
+   "barbell-row-peak.webp"
+  ]
+ },
+ "bent over row dumbbell": {
+  "id": "bent-over-db-row",
+  "name": "Bent-Over Dumbbell Row",
+  "tier": "e",
+  "how": "A two-arm bent-over row with a dumbbell in each hand. The free movement of independent dumbbells lets the elbows track natural and adds a stability demand that a barbell row hides.",
+  "imgs": [
+   "bent-over-db-row-start.webp",
+   "bent-over-db-row-peak.webp"
+  ]
+ },
+ "bicep curl barbell": {
+  "id": "barbell-curl",
+  "name": "Barbell Curl",
+  "tier": "e",
+  "how": "A classic biceps isolation exercise using a barbell for maximal loading.",
+  "imgs": [
+   "barbell-curl-start.webp",
+   "barbell-curl-peak.webp"
+  ]
+ },
+ "bicep curl cable": {
+  "id": "cable-curl",
+  "name": "Cable Curl",
+  "tier": "e",
+  "how": "A bicep curl using cable resistance for constant tension.",
+  "imgs": [
+   "cable-curl-start.webp",
+   "cable-curl-peak.webp"
+  ]
+ },
+ "bulgarian split squat dumbbell": {
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian Split Squat",
+  "tier": "e",
+  "how": "A single-leg squat variation with the rear foot elevated.",
+  "imgs": [
+   "bulgarian-split-squat-start.webp",
+   "bulgarian-split-squat-peak.webp"
+  ]
+ },
+ "butterfly pec deck": {
+  "id": "pec-deck",
+  "name": "Pec Deck",
+  "tier": "e",
+  "how": "A chest isolation machine with swinging handles that targets the pectorals through horizontal adduction.",
+  "imgs": [
+   "pec-deck-start.webp",
+   "pec-deck-peak.webp"
+  ]
+ },
+ "cable crunch": {
+  "id": "cable-crunch",
+  "name": "Cable Crunch",
+  "tier": "e",
+  "how": "A kneeling abdominal exercise flexing the spine against cable resistance, allowing progressive loading of the rectus abdominis.",
+  "imgs": [
+   "cable-crunch-start.webp",
+   "cable-crunch-peak.webp"
+  ]
+ },
+ "chest dip weighted": {
+  "id": "weighted-dips",
+  "name": "Weighted Dips",
+  "tier": "e",
+  "how": "A parallel-bar dip performed with extra load — most often a plate hung from a dip belt between the legs — to keep the movement in a strength rep range once bodyweight dips are easy.",
+  "imgs": [
+   "weighted-dips-start.webp",
+   "weighted-dips-peak.webp"
+  ]
+ },
+ "chest fly dumbbell": {
+  "id": "db-fly",
+  "name": "Dumbbell Fly",
+  "tier": "e",
+  "how": "An isolation exercise that stretches and contracts the pectorals through a wide arc of motion.",
+  "imgs": [
+   "db-fly-start.webp",
+   "db-fly-peak.webp"
+  ]
+ },
+ "chest press machine": {
+  "id": "chest-press-machine",
+  "name": "Machine Chest Press",
+  "tier": "e",
+  "how": "A machine-based pressing movement for the chest, ideal for beginners.",
+  "imgs": [
+   "chest-press-machine-start.webp",
+   "chest-press-machine-peak.webp"
+  ]
+ },
+ "chest supported incline row dumbbell": {
+  "id": "chest-supported-db-row",
+  "name": "Chest-Supported Dumbbell Row",
+  "tier": "c",
+  "how": "A dumbbell row with chest support to eliminate lower back strain and isolate the back muscles.",
+  "imgs": [
+   "chest-supported-db-row-start.webp",
+   "chest-supported-db-row-peak.webp"
+  ]
+ },
+ "chest supported t bar row": {
+  "id": "chest-supported-machine-row",
+  "name": "Chest-Supported Machine Row",
+  "tier": "c",
+  "how": "A seated rowing machine exercise with a chest pad that supports the torso, so the lats and the muscles between the shoulder blades do the pulling and the lower back stays out of it. You pull the handles back by driving the elbows behind you, then let them return forward with control.",
+  "imgs": [
+   "chest-supported-machine-row-start.webp",
+   "chest-supported-machine-row-peak.webp"
+  ]
+ },
+ "concentration curl": {
+  "id": "concentration-curl",
+  "name": "Concentration Curl",
+  "tier": "e",
+  "how": "An isolation curl performed seated for peak bicep contraction.",
+  "imgs": [
+   "concentration-curl-start.webp",
+   "concentration-curl-peak.webp"
+  ]
+ },
+ "dead bug": {
+  "id": "dead-bug",
+  "name": "Dead Bug",
+  "tier": "e",
+  "how": "A supine core exercise coordinating opposite limb extension to train deep core stability.",
+  "imgs": [
+   "dead-bug-start.webp",
+   "dead-bug-peak.webp"
+  ]
+ },
+ "dead hang": {
+  "id": "dead-hang",
+  "name": "Dead Hang",
+  "tier": "e",
+  "how": "A static hang from a pull-up bar with arms fully extended, primarily challenging grip and forearm strength.",
+  "imgs": [
+   "dead-hang-main.webp"
+  ]
+ },
+ "deadlift barbell": {
+  "id": "deadlift",
+  "name": "Barbell Deadlift",
+  "tier": "e",
+  "how": "A full-body compound lift that primarily targets the posterior chain.",
+  "imgs": [
+   "deadlift-start.webp",
+   "deadlift-peak.webp"
+  ]
+ },
+ "deadlift trap bar": {
+  "id": "hex-bar-deadlift",
+  "name": "Hex Bar Deadlift",
+  "tier": "e",
+  "how": "A deadlift standing inside a hex (trap) bar, keeping the load centered for a more upright, back-friendly pull.",
+  "imgs": [
+   "hex-bar-deadlift-start.webp",
+   "hex-bar-deadlift-peak.webp"
+  ]
+ },
+ "dumbbell row": {
+  "id": "single-arm-db-row",
+  "name": "Single-Arm Dumbbell Row",
+  "tier": "e",
+  "how": "A unilateral back exercise using a dumbbell for balanced development.",
+  "imgs": [
+   "single-arm-db-row-start.webp",
+   "single-arm-db-row-peak.webp"
+  ]
+ },
+ "ez bar biceps curl": {
+  "id": "ez-bar-curl",
+  "name": "EZ-Bar Curl",
+  "tier": "e",
+  "how": "An isolation exercise targeting the biceps using an EZ-bar, which reduces wrist strain compared to a straight barbell.",
+  "imgs": [
+   "ez-bar-curl-start.webp",
+   "ez-bar-curl-peak.webp"
+  ]
+ },
+ "face pull": {
+  "id": "face-pull",
+  "name": "Cable Face Pull",
+  "tier": "e",
+  "how": "A cable exercise targeting the rear deltoids and external rotators.",
+  "imgs": [
+   "face-pull-start.webp",
+   "face-pull-peak.webp"
+  ]
+ },
+ "front squat": {
+  "id": "front-squat",
+  "name": "Front Squat",
+  "tier": "e",
+  "how": "A barbell squat with the bar held in front on the deltoids, emphasizing quads and core.",
+  "imgs": [
+   "front-squat-start.webp",
+   "front-squat-peak.webp"
+  ]
+ },
+ "goblet squat": {
+  "id": "goblet-squat",
+  "name": "Goblet Squat",
+  "tier": "e",
+  "how": "A beginner-friendly squat with a kettlebell held at chest height for improved posture and depth.",
+  "imgs": [
+   "goblet-squat-start.webp",
+   "goblet-squat-peak.webp"
+  ]
+ },
+ "hammer curl dumbbell": {
+  "id": "hammer-curl",
+  "name": "Dumbbell Hammer Curl",
+  "tier": "e",
+  "how": "A bicep curl variation with a neutral grip targeting the brachioradialis.",
+  "imgs": [
+   "hammer-curl-start.webp",
+   "hammer-curl-peak.webp"
+  ]
+ },
+ "hanging leg raise": {
+  "id": "hanging-leg-raise",
+  "name": "Hanging Leg Raise",
+  "tier": "e",
+  "how": "An advanced core exercise performed hanging from a bar.",
+  "imgs": [
+   "hanging-leg-raise-start.webp",
+   "hanging-leg-raise-peak.webp"
+  ]
+ },
+ "hip thrust barbell": {
+  "id": "hip-thrust",
+  "name": "Barbell Hip Thrust",
+  "tier": "e",
+  "how": "A compound glute exercise using a barbell across the hips.",
+  "imgs": [
+   "hip-thrust-start.webp",
+   "hip-thrust-peak.webp"
+  ]
+ },
+ "incline bench press dumbbell": {
+  "id": "incline-db-press",
+  "name": "Incline Dumbbell Press",
+  "tier": "e",
+  "how": "An incline pressing movement emphasizing the upper chest.",
+  "imgs": [
+   "incline-db-press-start.webp",
+   "incline-db-press-peak.webp"
+  ]
+ },
+ "incline chest fly dumbbell": {
+  "id": "incline-dumbbell-fly",
+  "name": "Incline Dumbbell Fly",
+  "tier": "e",
+  "how": "An incline isolation exercise opening dumbbells in a wide arc, stretching and targeting the upper chest.",
+  "imgs": [
+   "incline-dumbbell-fly-start.webp",
+   "incline-dumbbell-fly-peak.webp"
+  ]
+ },
+ "inverted row": {
+  "id": "inverted-row",
+  "name": "Inverted Row",
+  "tier": "e",
+  "how": "A horizontal bodyweight pulling exercise performed under a fixed bar, pulling the chest to the bar while keeping the body rigid.",
+  "imgs": [
+   "inverted-row-start.webp",
+   "inverted-row-peak.webp"
+  ]
+ },
+ "iso lateral row machine": {
+  "id": "chest-supported-machine-row",
+  "name": "Chest-Supported Machine Row",
+  "tier": "c",
+  "how": "A seated rowing machine exercise with a chest pad that supports the torso, so the lats and the muscles between the shoulder blades do the pulling and the lower back stays out of it. You pull the handles back by driving the elbows behind you, then let them return forward with control.",
+  "imgs": [
+   "chest-supported-machine-row-start.webp",
+   "chest-supported-machine-row-peak.webp"
+  ]
+ },
+ "jump rope": {
+  "id": "jump-rope",
+  "name": "Jump Rope",
+  "tier": "e",
+  "how": "A classic cardio drill that trains calves, ankles, and timing with a rope and rhythmic hops.",
+  "imgs": [
+   "jump-rope-main.webp"
+  ]
+ },
+ "lat pulldown cable": {
+  "id": "lat-pulldown",
+  "name": "Lat Pulldown",
+  "tier": "e",
+  "how": "A cable machine exercise targeting the latissimus dorsi.",
+  "imgs": [
+   "lat-pulldown-start.webp",
+   "lat-pulldown-peak.webp"
+  ]
+ },
+ "lat pulldown machine": {
+  "id": "lat-pulldown",
+  "name": "Lat Pulldown",
+  "tier": "e",
+  "how": "A cable machine exercise targeting the latissimus dorsi.",
+  "imgs": [
+   "lat-pulldown-start.webp",
+   "lat-pulldown-peak.webp"
+  ]
+ },
+ "lateral raise cable": {
+  "id": "cable-lateral-raise",
+  "name": "Cable Lateral Raise",
+  "tier": "e",
+  "how": "A unilateral lateral raise on the cable, providing constant tension on the side delt.",
+  "imgs": [
+   "cable-lateral-raise-start.webp",
+   "cable-lateral-raise-peak.webp"
+  ]
+ },
+ "lateral raise dumbbell": {
+  "id": "lateral-raise",
+  "name": "Dumbbell Lateral Raise",
+  "tier": "e",
+  "how": "An isolation movement targeting the lateral deltoid for shoulder width.",
+  "imgs": [
+   "lateral-raise-start.webp",
+   "lateral-raise-peak.webp"
+  ]
+ },
+ "leg extension machine": {
+  "id": "leg-extension",
+  "name": "Leg Extension",
+  "tier": "e",
+  "how": "An isolation exercise for the quadriceps using a machine.",
+  "imgs": [
+   "leg-extension-start.webp",
+   "leg-extension-peak.webp"
+  ]
+ },
+ "leg press machine": {
+  "id": "leg-press",
+  "name": "Leg Press",
+  "tier": "e",
+  "how": "A machine-based compound movement for the quads and glutes.",
+  "imgs": [
+   "leg-press-start.webp",
+   "leg-press-peak.webp"
+  ]
+ },
+ "low cable fly crossovers": {
+  "id": "cable-fly",
+  "name": "Cable Fly",
+  "tier": "c",
+  "how": "An isolation movement for the chest using cable resistance for constant tension.",
+  "imgs": [
+   "cable-fly-start.webp",
+   "cable-fly-peak.webp"
+  ]
+ },
+ "lying leg curl machine": {
+  "id": "leg-curl",
+  "name": "Lying Leg Curl",
+  "tier": "e",
+  "how": "An isolation exercise for the hamstrings using a leg curl machine.",
+  "imgs": [
+   "leg-curl-start.webp",
+   "leg-curl-peak.webp"
+  ]
+ },
+ "overhead press barbell": {
+  "id": "ohp",
+  "name": "Barbell Overhead Press",
+  "tier": "e",
+  "how": "A compound overhead pressing movement targeting the shoulders and triceps.",
+  "imgs": [
+   "ohp-start.webp",
+   "ohp-peak.webp"
+  ]
+ },
+ "overhead triceps extension cable": {
+  "id": "cable-overhead-tricep-extension",
+  "name": "Cable Overhead Tricep Extension",
+  "tier": "e",
+  "how": "A cable triceps exercise: facing away from the weight stack, you hold a rope behind your head and straighten your elbows to push it up and overhead. The overhead position stretches the long head of the triceps, and the cable keeps tension on the muscle through the whole movement.",
+  "imgs": [
+   "cable-overhead-tricep-extension-start.webp",
+   "cable-overhead-tricep-extension-peak.webp"
+  ]
+ },
+ "plank": {
+  "id": "plank",
+  "name": "Plank",
+  "tier": "e",
+  "how": "An isometric core exercise that strengthens the entire midsection.",
+  "imgs": [
+   "plank-main.webp"
+  ]
+ },
+ "preacher curl barbell": {
+  "id": "barbell-preacher-curl",
+  "name": "Barbell Preacher Curl",
+  "tier": "e",
+  "how": "This isolation exercise targets the biceps brachii and brachialis by fixing the upper arms on a preacher bench, minimizing momentum and maximizing tension.",
+  "imgs": [
+   "barbell-preacher-curl-start.webp",
+   "barbell-preacher-curl-peak.webp"
+  ]
+ },
+ "pull up": {
+  "id": "pull-up",
+  "name": "Pull-Up",
+  "tier": "e",
+  "how": "A bodyweight compound pull targeting the lats and biceps.",
+  "imgs": [
+   "pull-up-start.webp",
+   "pull-up-peak.webp"
+  ]
+ },
+ "pull up assisted": {
+  "id": "assisted-pull-ups",
+  "name": "Assisted Pull Ups",
+  "tier": "e",
+  "how": "A machine-assisted pull-up reducing the effective body weight, allowing beginners to train the lats through a full range.",
+  "imgs": [
+   "assisted-pull-ups-start.webp",
+   "assisted-pull-ups-peak.webp"
+  ]
+ },
+ "pull up weighted": {
+  "id": "weighted-pull-up",
+  "name": "Weighted Pull-Up",
+  "tier": "e",
+  "how": "A pull-up performed with extra load — most often a plate hung from a dip belt between the legs — to keep the movement in a strength rep range once bodyweight pull-ups are easy.",
+  "imgs": [
+   "weighted-pull-up-start.webp",
+   "weighted-pull-up-peak.webp"
+  ]
+ },
+ "rear delt reverse fly machine": {
+  "id": "machine-reverse-fly",
+  "name": "Machine Reverse Fly",
+  "tier": "e",
+  "how": "A seated machine exercise for the rear deltoids, also known as the reverse pec deck: facing the pad, you sweep the two handles out and back in a wide arc against the weight stack. The pad keeps the torso still, so the work stays on the back of the shoulders and the muscles between the shoulder blades.",
+  "imgs": [
+   "machine-reverse-fly-start.webp",
+   "machine-reverse-fly-peak.webp"
+  ]
+ },
+ "reverse grip lat pulldown cable": {
+  "id": "reverse-grip-lat-pulldown",
+  "name": "Reverse Grip Lat Pulldown",
+  "tier": "e",
+  "how": "A lat pulldown variation using an underhand grip that increases biceps involvement.",
+  "imgs": [
+   "reverse-grip-lat-pulldown-start.webp",
+   "reverse-grip-lat-pulldown-peak.webp"
+  ]
+ },
+ "romanian deadlift barbell": {
+  "id": "romanian-deadlift",
+  "name": "Romanian Deadlift",
+  "tier": "e",
+  "how": "A hip-hinge movement emphasizing the hamstrings and glutes.",
+  "imgs": [
+   "romanian-deadlift-start.webp",
+   "romanian-deadlift-peak.webp"
+  ]
+ },
+ "romanian deadlift dumbbell": {
+  "id": "dumbbell-romanian-deadlift",
+  "name": "Dumbbell Romanian Deadlift",
+  "tier": "e",
+  "how": "A hip-hinge movement with dumbbells and soft knees, loading the hamstrings and glutes through a controlled stretch.",
+  "imgs": [
+   "dumbbell-romanian-deadlift-start.webp",
+   "dumbbell-romanian-deadlift-peak.webp"
+  ]
+ },
+ "seated cable row bar grip": {
+  "id": "seated-cable-row",
+  "name": "Seated Cable Row",
+  "tier": "e",
+  "how": "A back exercise performed on a cable row machine, pulling a handle toward the torso while seated.",
+  "imgs": [
+   "seated-cable-row-start.webp",
+   "seated-cable-row-peak.webp"
+  ]
+ },
+ "seated calf raise": {
+  "id": "seated-calf-raise",
+  "name": "Seated Calf Raise",
+  "tier": "e",
+  "how": "A machine calf raise performed seated to specifically target the soleus muscle.",
+  "imgs": [
+   "seated-calf-raise-start.webp",
+   "seated-calf-raise-peak.webp"
+  ]
+ },
+ "seated incline curl dumbbell": {
+  "id": "incline-db-curl",
+  "name": "Incline Dumbbell Curl",
+  "tier": "e",
+  "how": "A bicep curl on an incline bench for a deeper stretch of the long head.",
+  "imgs": [
+   "incline-db-curl-start.webp",
+   "incline-db-curl-peak.webp"
+  ]
+ },
+ "seated incline hammer curl dumbbell": {
+  "id": "incline-hammer-curl",
+  "name": "Incline Hammer Curl",
+  "tier": "e",
+  "how": "A hammer curl performed on an incline bench for increased stretch and biceps long-head activation.",
+  "imgs": [
+   "incline-hammer-curl-start.webp",
+   "incline-hammer-curl-peak.webp"
+  ]
+ },
+ "seated leg curl machine": {
+  "id": "seated-leg-curl",
+  "name": "Seated Leg Curl",
+  "tier": "e",
+  "how": "A machine isolation exercise for the hamstrings performed in a seated position, providing consistent tension and reduced hip flexor involvement compared to the lying variant.",
+  "imgs": [
+   "seated-leg-curl-start.webp",
+   "seated-leg-curl-peak.webp"
+  ]
+ },
+ "seated overhead press dumbbell": {
+  "id": "seated-db-press",
+  "name": "Seated Dumbbell Shoulder Press",
+  "tier": "e",
+  "how": "A seated pressing movement for the shoulders using dumbbells.",
+  "imgs": [
+   "seated-db-press-start.webp",
+   "seated-db-press-peak.webp"
+  ]
+ },
+ "shoulder press dumbbell": {
+  "id": "dumbbell-shoulder-press",
+  "name": "Dumbbell Shoulder Press",
+  "tier": "e",
+  "how": "An overhead press with dumbbells performed seated or standing, building the front and side delts.",
+  "imgs": [
+   "dumbbell-shoulder-press-start.webp",
+   "dumbbell-shoulder-press-peak.webp"
+  ]
+ },
+ "single arm tricep extension dumbbell": {
+  "id": "single-arm-dumbbell-overhead-tricep-extension",
+  "name": "Single-Arm Dumbbell Overhead Tricep Extension",
+  "tier": "c",
+  "how": "A one-arm overhead tricep extension giving a long, unilateral stretch of the long head and training anti-side-bend core stability.",
+  "imgs": [
+   "single-arm-dumbbell-overhead-tricep-extension-start.webp",
+   "single-arm-dumbbell-overhead-tricep-extension-peak.webp"
+  ]
+ },
+ "single leg standing calf raise dumbbell": {
+  "id": "single-leg-calf-raise",
+  "name": "Single Leg Calf Raise",
+  "tier": "c",
+  "how": "A unilateral calf raise that loads one calf at a time, exposing strength imbalances side to side.",
+  "imgs": [
+   "single-leg-calf-raise-start.webp",
+   "single-leg-calf-raise-peak.webp"
+  ]
+ },
+ "spider curl barbell": {
+  "id": "spider-curl",
+  "name": "Spider Curl",
+  "tier": "e",
+  "how": "A curl lying face-down on an incline bench with arms hanging vertical, isolating the biceps through a strict range.",
+  "imgs": [
+   "spider-curl-start.webp",
+   "spider-curl-peak.webp"
+  ]
+ },
+ "squat barbell": {
+  "id": "squat",
+  "name": "Barbell Back Squat",
+  "tier": "e",
+  "how": "A compound lower-body movement targeting the quadriceps, glutes, and hamstrings.",
+  "imgs": [
+   "squat-start.webp",
+   "squat-peak.webp"
+  ]
+ },
+ "standing calf raise dumbbell": {
+  "id": "dumbbell-calf-raise",
+  "name": "Dumbbell Calf Raise",
+  "tier": "e",
+  "how": "A weighted calf raise holding dumbbells at the sides, done on the floor or on an elevated edge for a fuller stretch.",
+  "imgs": [
+   "dumbbell-calf-raise-start.webp",
+   "dumbbell-calf-raise-peak.webp"
+  ]
+ },
+ "standing calf raise smith": {
+  "id": "smith-machine-calf-raise",
+  "name": "Smith Machine Calf Raise",
+  "tier": "e",
+  "how": "A standing calf raise in the Smith machine with the bar held behind the thighs at arm's length, the guided bar keeping the movement steady.",
+  "imgs": [
+   "smith-machine-calf-raise-start.webp",
+   "smith-machine-calf-raise-peak.webp"
+  ]
+ },
+ "standing military press barbell": {
+  "id": "ohp",
+  "name": "Barbell Overhead Press",
+  "tier": "e",
+  "how": "A compound overhead pressing movement targeting the shoulders and triceps.",
+  "imgs": [
+   "ohp-start.webp",
+   "ohp-peak.webp"
+  ]
+ },
+ "straight arm lat pulldown cable": {
+  "id": "straight-arm-pulldown",
+  "name": "Straight-Arm Pulldown",
+  "tier": "e",
+  "how": "An isolation exercise for the lats using a cable with arms kept straight.",
+  "imgs": [
+   "straight-arm-pulldown-start.webp",
+   "straight-arm-pulldown-peak.webp"
+  ]
+ },
+ "t bar row": {
+  "id": "t-bar-row",
+  "name": "T-Bar Row",
+  "tier": "e",
+  "how": "A compound row performed straddling a loaded T-bar, building thickness in the lats and rhomboids.",
+  "imgs": [
+   "t-bar-row-start.webp",
+   "t-bar-row-peak.webp"
+  ]
+ },
+ "triceps dip": {
+  "id": "dips",
+  "name": "Chest Dips",
+  "tier": "c",
+  "how": "A compound bodyweight exercise targeting the lower chest and triceps.",
+  "imgs": [
+   "dips-start.webp",
+   "dips-peak.webp"
+  ]
+ },
+ "triceps extension cable": {
+  "id": "tricep-pushdown",
+  "name": "Cable Tricep Pushdown",
+  "tier": "c",
+  "how": "An isolation exercise targeting the triceps using a cable machine.",
+  "imgs": [
+   "tricep-pushdown-start.webp",
+   "tricep-pushdown-peak.webp"
+  ]
+ },
+ "triceps pushdown": {
+  "id": "tricep-pushdown",
+  "name": "Cable Tricep Pushdown",
+  "tier": "e",
+  "how": "An isolation exercise targeting the triceps using a cable machine.",
+  "imgs": [
+   "tricep-pushdown-start.webp",
+   "tricep-pushdown-peak.webp"
+  ]
+ },
+ "triceps rope pushdown": {
+  "id": "tricep-pushdown",
+  "name": "Cable Tricep Pushdown",
+  "tier": "c",
+  "how": "An isolation exercise targeting the triceps using a cable machine.",
+  "imgs": [
+   "tricep-pushdown-start.webp",
+   "tricep-pushdown-peak.webp"
+  ]
+ },
+ "walking lunge dumbbell": {
+  "id": "walking-lunge",
+  "name": "Walking Lunge",
+  "tier": "e",
+  "how": "A traveling lunge stepping forward leg over leg, training the quads and glutes with an added balance challenge.",
+  "imgs": [
+   "walking-lunge-start.webp",
+   "walking-lunge-peak.webp"
+  ]
+ }
+}

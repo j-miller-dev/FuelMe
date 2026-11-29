@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Head, Link } from '@inertiajs/react'
 import { ChevronRight, StickyNote, Trophy } from 'lucide-react'
+import { ExerciseThumb } from '@/components/lifting/ExerciseArt'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import AppLayout from '@/layouts/AppLayout'
 
@@ -54,9 +55,12 @@ export default function BestLifts({ connected, board }: Props) {
               <li key={r.id}>
                 <Link href={`/lifting/exercise/${encodeURIComponent(r.id)}`} className="block rounded-2xl bg-surface p-4 active:bg-raised" prefetch>
                   <span className="flex items-start justify-between gap-2">
-                    <span>
+                    <span className="flex items-center gap-3">
+                      <ExerciseThumb title={r.title} />
+                      <span>
                       <span className="block font-medium">{r.title}</span>
                       <span className="text-xs text-muted capitalize">{r.muscle ? r.muscle.replace(/_/g, ' ') + ' · ' : ''}{r.sessions} session{r.sessions === 1 ? '' : 's'}, last {pretty(r.last_date)}</span>
+                      </span>
                     </span>
                     <span className="flex items-center gap-2">
                       {r.has_new ? <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-medium text-canvas">New PR</span> : null}

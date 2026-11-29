@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react'
 import { TrendingUp } from 'lucide-react'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import { FolderPicker, ProgramBanner } from '@/components/lifting/PhasePoster'
+import { ExerciseThumb } from '@/components/lifting/ExerciseArt'
 import AppLayout from '@/layouts/AppLayout'
 import NextTime, { type Next, type Projection, type StepInfo, targetText } from '@/components/lifting/NextTime'
 
@@ -43,9 +44,12 @@ export default function Progression({ program: p }: { program: Program }) {
                 {r.exercises.filter((e) => e.next.action !== 'no_load').map((e) => (
                   <li key={e.template_id + e.title} className="rounded-2xl bg-surface p-4">
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <Link href={`/lifting/exercise/${encodeURIComponent(e.template_id)}`} className="font-medium underline decoration-raised underline-offset-4">{e.title}</Link>
-                        {e.muscle ? <p className="text-xs text-muted capitalize">{e.muscle.replace(/_/g, ' ')}</p> : null}
+                      <div className="flex items-center gap-3">
+                        <ExerciseThumb title={e.title} />
+                        <div>
+                          <Link href={`/lifting/exercise/${encodeURIComponent(e.template_id)}`} className="font-medium underline decoration-raised underline-offset-4">{e.title}</Link>
+                          {e.muscle ? <p className="text-xs text-muted capitalize">{e.muscle.replace(/_/g, ' ')}</p> : null}
+                        </div>
                       </div>
                       {e.next.last ? <span className="text-right text-xs text-muted">Last: {e.next.last.kg} kg × {e.next.last.reps.join(', ')}</span> : null}
                     </div>
