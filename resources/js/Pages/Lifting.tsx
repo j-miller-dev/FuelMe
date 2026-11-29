@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
-import { WeekMuscles } from '@/components/lifting/MuscleMap'
+import { MuscleHeat } from '@/components/lifting/MuscleMap'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import AppLayout from '@/layouts/AppLayout'
 import { Button } from '@/components/ui/button'
@@ -9,7 +9,7 @@ interface Beat { kg: number; reps: number; label: string }
 interface Ex { id: string; title: string; muscle: string | null; status: 'not_enough_data' | 'progressing' | 'holding' | 'stalled' | 'down'; sessions: number; best_e1rm: number | null; latest_e1rm: number | null; last_date: string; last_set: { kg: number; reps: number }; trend: number[]; beat_the_log: Beat[] }
 interface Effort { working: number; failure: number; rpe_logged: number; unlabelled: number; avg_rpe: number | null }
 interface Recent { date: string; title: string; minutes: number | null; exercises: number; working_sets: number; effort: Effort; vs_plan: { verdict: 'harder' | 'easier' | 'in_range' | 'unknown'; avg_rir: number | null; planned: string } | null; vs_your_best: { index: number | null; beat: number; matched: number; down: number; compared: number }; deload?: boolean }
-interface Data { deload_now?: boolean; sessions_in_window: number; exercises: Ex[]; recent: Recent[]; weekly_sets: { this_week: Record<string, number>; last_week: Record<string, number> }; strength_vs_bodyweight: { strength_change_pct: number | null; weight_change_kg: number | null; exercises: number; note: string }; assumptions: string[] }
+interface Data { deload_now?: boolean; sessions_in_window: number; exercises: Ex[]; recent: Recent[]; weekly_sets: { this_week: Record<string, number>; last_week: Record<string, number> }; muscle_days?: Record<string, Record<string, number>>; strength_vs_bodyweight: { strength_change_pct: number | null; weight_change_kg: number | null; exercises: number; note: string }; assumptions: string[] }
 interface Insight { key: string; title: string; n: number; strength: string; text: string; caveats: string[] }
 interface Ramp { start: string; weeks: [number, number][] }
 interface RampNow { week: number; of: number; min: number; max: number; label: string }
@@ -65,7 +65,6 @@ function RampCard({ ramp, now, today }: { ramp: Ramp | null; now: RampNow | null
 export default function Lifting({ connection, data, insights, ramp, rampNow, today }: Props) {
   const form = useForm({ api_key: '' })
   const [open, setOpen] = useState<string | null>(null)
-  const sets = Object.entries(data?.weekly_sets.this_week ?? {})
   return (
     <AppLayout>
       <Head title="Lifting" />
@@ -138,11 +137,10 @@ export default function Lifting({ connection, data, insights, ramp, rampNow, tod
             </section>
           ) : null}
 
-          <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Weekly sets">
-            <h2 className="font-semibold">Hard sets this week</h2>
-            <WeekMuscles sets={data?.weekly_sets.this_week ?? {}} />
-            {sets.length ? <ul className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">{sets.map(([m, n]) => <li key={m} className="flex justify-between"><span className="capitalize">{m.replace(/_/g, ' ')}</span><span>{n}</span></li>)}</ul> : <p className="mt-1 text-sm text-muted">Nothing logged this week yet.</p>}
-            <p className="mt-2 text-xs text-muted">Working sets only (warm-ups left out). A secondary muscle counts half, a rule of thumb. FUEL does not judge your volume: HIT and higher-volume plans differ on purpose.</p>
+          <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Muscles hit">
+            <h2 className="font-semibold">Muscles hit</h2>
+            <MuscleHeat days={data.muscle_days ?? {}} today={today} />
+            <p className="mt-2 text-xs text-muted">Working sets only (warm-ups left out). A secondary muscle counts half, a rule of thumb. The shades are this app's own bands, not a target: FUEL does not judge your volume, because HIT and higher-volume plans differ on purpose. Lats show on the upper-back area, so that part is approximate.</p>
           </section>
 
           <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Strength and weight">

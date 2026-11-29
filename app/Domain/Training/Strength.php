@@ -197,6 +197,29 @@ final class Strength
     }
 
     /**
+     * Working sets per muscle for each date that has any, between two dates (inclusive). Same counting as weeklySets (secondary = half).
+     * Dates with no sessions are left out.
+     * @param list<array<string,mixed>> $sessions
+     * @return array<string,array<string,float>>
+     */
+    public static function setsByDay(array $sessions, string $from, string $to): array
+    {
+        $out = [];
+        foreach (array_unique(array_column($sessions, 'date')) as $d) {
+            if ($d < $from || $d > $to) {
+                continue;
+            }
+            $sets = self::weeklySets($sessions, $d, $d);
+            if ($sets !== []) {
+                $out[$d] = $sets;
+            }
+        }
+        ksort($out);
+
+        return $out;
+    }
+
+    /**
      * How a session compared with your own earlier best on each exercise it shares with earlier sessions.
      * index = mean of (today's e1RM / earlier best), 1.00 = matched your best. null when nothing is comparable.
      * @param list<array<string,mixed>> $sessions

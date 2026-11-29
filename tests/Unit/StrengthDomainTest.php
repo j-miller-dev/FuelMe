@@ -44,6 +44,14 @@ it('counts weekly working sets by muscle, secondaries at half', function () {
         ->and(Strength::weeklySets($s, '2026-12-01', '2026-12-07'))->toBe([]);
 });
 
+it('gives working sets per muscle for each day that has any', function () {
+    $s = [sx('2026-11-23', 'press', [[100, 8], [100, 7]], 'chest', ['triceps']), sx('2026-11-23', 'row', [[80, 8]], 'upper_back'), sx('2026-11-26', 'press', [[100, 8]], 'chest'), sx('2026-12-30', 'press', [[100, 8]], 'chest')];
+    $by = Strength::setsByDay($s, '2026-11-20', '2026-11-29');
+    expect(array_keys($by))->toBe(['2026-11-23', '2026-11-26'])
+        ->and($by['2026-11-23'])->toEqual(['chest' => 2, 'triceps' => 1.0, 'upper_back' => 1])
+        ->and(Strength::setsByDay($s, '2026-01-01', '2026-01-02'))->toBe([]);
+});
+
 it('compares a session with your own earlier best', function () {
     $s = [sx('2026-11-02', 'a', [[100, 8]]), sx('2026-11-09', 'a', [[100, 8]]), sx('2026-11-16', 'a', [[105, 8]])];
     $r = Strength::sessionIndex($s, '2026-11-16');

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import Model, { type IExerciseData, type Muscle } from 'react-body-highlighter'
+import { agoText, lastHit, notHit, RANGES, windowSets, type Days, type RangeKey } from '@/lib/muscleHeat'
 import { mix, regionsFor, setLevel } from '@/lib/muscleMap'
 
 /** The app's own colours (they change with light/dark), read from the CSS variables so the map matches the theme. */
@@ -65,4 +66,45 @@ export function WeekMuscles({ sets }: { sets: Record<string, number> }) {
   const used = new Set(data.map((d) => d.frequency))
   const colorsUsed = [1, 2, 3, 4].map((l, i) => (used.has(l) ? colors[i]! : base))
   return <div className="mt-3"><Pair data={data} colors={colorsUsed} base={base} /></div>
+}
+
+/** Pick a window (today / 3 / 7 / 14 days) and see which muscles you hit, how hard, and which main groups are still untouched. */
+export function MuscleHeat({ days, today }: { days: Days; today: string }) {
+  const [range, setRange] = useState<RangeKey>('7d')
+  const n = RANGES.find((r) => r.key === range)!.n
+  const sets = useMemo(() => windowSets(days, today, n), [days, today, n])
+  const seen = useMemo(() => lastHit(days, today), [days, today])
+  const list = Object.entries(sets).sort((a, b) => b[1] - a[1])
+  const miss = notHit(sets)
+  const { accent, base } = useTheme()
+  return (
+    <div>
+      <div role="group" aria-label="Time range" className="mt-2 grid grid-cols-4 gap-2">
+        {RANGES.map((r) => (
+          <button key={r.key} type="button" aria-pressed={range === r.key} onClick={() => setRange(r.key)}
+            className={`min-h-11 rounded-xl text-sm font-medium ${range === r.key ? 'bg-accent text-on-accent' : 'bg-raised text-ink'}`}>{r.label}</button>
+        ))}
+      </div>
+      {list.length ? <WeekMuscles sets={sets} /> : <p className="mt-3 text-sm text-muted">No working sets logged in this window.</p>}
+      <p className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted" aria-label="Shade key">
+        <span className="flex items-center gap-1"><span className="inline-block size-2.5 rounded-sm" style={{ background: base, outline: '1px solid currentColor' }} />none</span>
+        {[['1-3', 0.25], ['4-7', 0.5], ['8-12', 0.75], ['13+', 1]].map(([l, t]) => <span key={l as string} className="flex items-center gap-1"><span className="inline-block size-2.5 rounded-sm" style={{ background: mix(base, accent, t as number) }} />{l}</span>)}
+        <span>hard sets</span>
+      </p>
+      {list.length ? (
+        <ul className="mt-3 grid grid-cols-1 gap-y-1 text-sm">
+          {list.map(([m, s]) => (
+            <li key={m} className="flex items-baseline justify-between gap-2">
+              <span className="capitalize">{m.replace(/_/g, ' ')}</span>
+              <span className="text-right"><span className="font-medium">{Number.isInteger(s) ? s : s.toFixed(1)}</span> <span className="text-xs text-muted">· last {agoText(seen[m] ?? 0)}</span></span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {miss.length ? (
+        <p className="mt-3 rounded-xl bg-raised p-3 text-sm"><span className="font-medium">Not hit {n === 1 ? 'today' : `in ${n} days`}:</span> <span className="capitalize">{miss.map((m) => m.replace(/_/g, ' ')).join(', ')}</span>
+          <span className="mt-1 block text-xs text-muted">{n <= 3 ? 'Normal on a split: a short window only shows what you trained.' : 'Check this against your plan. On a HIT split some groups only come around every week or so.'}</span></p>
+      ) : <p className="mt-3 rounded-xl bg-raised p-3 text-sm">Every main muscle group has had at least a set {n === 1 ? 'today' : `in the last ${n} days`}.</p>}
+    </div>
+  )
 }
