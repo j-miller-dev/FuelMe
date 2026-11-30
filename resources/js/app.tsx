@@ -1,5 +1,6 @@
 import { createInertiaApp } from '@inertiajs/react'
 import { createRoot } from 'react-dom/client'
+import Splash from '@/components/Splash'
 
 createInertiaApp({
   title: (title) => (title ? `${title} · FUEL` : 'FUEL'),
@@ -10,7 +11,7 @@ createInertiaApp({
     return page as never
   },
   setup({ el, App, props }) {
-    createRoot(el).render(<App {...props} />)
+    createRoot(el).render(<><App {...props} /><Splash /></>)
   },
   progress: { color: '#4DF0B0' },
 })
