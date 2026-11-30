@@ -36,3 +36,40 @@ export function step(index: number, n: number, x: number, width: number): number
 export function bars(index: number, progress: number, n: number): number[] {
   return Array.from({ length: n }, (_, i) => (i < index ? 1 : i === index ? Math.min(1, Math.max(0, progress)) : 0))
 }
+
+export interface PhotoRef { id: number; date: string; url: string }
+
+/** Slides that can carry a photo behind the text: the ones with few rows, so the picture is not buried. */
+export const PHOTO_KINDS = ['intro', 'volume', 'sessions', 'consistency', 'improved', 'outro']
+
+/** Which photo goes behind which slide (null = none). Photos are spread evenly over the eligible slides, oldest first, and never repeated unless there are more slides than photos. */
+export function photoPlan(kinds: string[], photos: PhotoRef[]): (PhotoRef | null)[] {
+  const out: (PhotoRef | null)[] = kinds.map(() => null)
+  const slots = kinds.map((k, i) => (PHOTO_KINDS.includes(k) ? i : -1)).filter((i) => i >= 0)
+  const E = slots.length
+  const P = photos.length
+  if (!E || !P) return out
+  if (P >= E) slots.forEach((s, k) => { out[s] = photos[Math.floor((k * P) / E)]! })
+  else photos.forEach((p, j) => { out[slots[P === 1 ? 0 : Math.round((j * (E - 1)) / (P - 1))]!] = p })
+  return out
+}
+
+/** The track a month starts with: the same month always starts with the same one, so a recap sounds the same each time. */
+export function defaultTrack(month: string, n: number): number {
+  if (n <= 0) return 0
+  let h = 0
+  for (const c of month) h = (h * 31 + c.charCodeAt(0)) % 9973
+  return h % n
+}
+
+/** Volume while fading from `from` to `to` over `ms`. */
+export function fade(from: number, to: number, elapsed: number, ms: number): number {
+  const t = ms <= 0 ? 1 : Math.min(1, Math.max(0, elapsed / ms))
+  return from + (to - from) * t
+}
+
+/** Largest size that fits inside max x max without changing the shape and without enlarging. */
+export function fitWithin(w: number, h: number, max: number): { w: number; h: number } {
+  const k = Math.min(1, max / Math.max(w, h))
+  return { w: Math.max(1, Math.round(w * k)), h: Math.max(1, Math.round(h * k)) }
+}

@@ -23,6 +23,14 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [TodayController::class, 'show'])->name('home');
     Route::get('/progress', [ProgressController::class, 'show'])->name('progress');
+    Route::get('/recap/media', [\App\Http\Controllers\RecapMediaController::class, 'index'])->name('recap.media');
+    Route::post('/recap/photos', [\App\Http\Controllers\RecapMediaController::class, 'storePhoto'])->middleware('throttle:60,1')->name('recap.photos.store');
+    Route::post('/recap/tracks', [\App\Http\Controllers\RecapMediaController::class, 'storeTrack'])->middleware('throttle:20,1')->name('recap.tracks.store');
+    Route::post('/recap/tracks/youtube', [\App\Http\Controllers\RecapMediaController::class, 'storeYoutube'])->middleware('throttle:20,1')->name('recap.tracks.youtube');
+    Route::get('/recap/photos/{id}', [\App\Http\Controllers\RecapMediaController::class, 'photo'])->whereNumber('id')->name('recap.photos.show');
+    Route::get('/recap/tracks/{id}', [\App\Http\Controllers\RecapMediaController::class, 'track'])->whereNumber('id')->name('recap.tracks.show');
+    Route::delete('/recap/photos/{id}', [\App\Http\Controllers\RecapMediaController::class, 'destroyPhoto'])->whereNumber('id')->name('recap.photos.destroy');
+    Route::delete('/recap/tracks/{id}', [\App\Http\Controllers\RecapMediaController::class, 'destroyTrack'])->whereNumber('id')->name('recap.tracks.destroy');
     Route::get('/recap', [\App\Http\Controllers\RecapController::class, 'index'])->name('recap');
     Route::get('/recap/{month}', [\App\Http\Controllers\RecapController::class, 'show'])->name('recap.show');
     Route::post('/recap/{month}/rebuild', [\App\Http\Controllers\RecapController::class, 'rebuild'])->middleware('throttle:10,1')->name('recap.rebuild');

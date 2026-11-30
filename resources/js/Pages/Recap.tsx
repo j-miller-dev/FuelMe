@@ -1,8 +1,9 @@
 import { Head, Link, router } from '@inertiajs/react'
-import { StoryPlayer, type Recap as RecapData } from '@/components/recap/StoryPlayer'
+import { StoryPlayer, type Recap as RecapData, type RecapTrack } from '@/components/recap/StoryPlayer'
+import type { PhotoRef } from '@/lib/recapStory'
 import AppLayout from '@/layouts/AppLayout'
 
-export default function Recap({ recap }: { recap: RecapData }) {
+export default function Recap({ recap, photos, tracks }: { recap: RecapData; photos: PhotoRef[]; tracks: RecapTrack[] }) {
   if (recap.empty) {
     return (
       <AppLayout>
@@ -15,7 +16,7 @@ export default function Recap({ recap }: { recap: RecapData }) {
   return (
     <>
       <Head title={`${recap.label} recap`} />
-      <StoryPlayer recap={recap} onClose={() => router.visit('/recap')} onRebuild={recap.partial ? undefined : () => router.post(`/recap/${recap.month}/rebuild`)} />
+      <StoryPlayer recap={recap} photos={photos} tracks={tracks} onClose={() => router.visit('/recap')} onRebuild={recap.partial ? undefined : () => router.post(`/recap/${recap.month}/rebuild`)} />
     </>
   )
 }

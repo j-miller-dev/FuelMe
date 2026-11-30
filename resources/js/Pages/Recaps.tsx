@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react'
-import { CalendarHeart, ChevronRight, Play } from 'lucide-react'
+import { CalendarHeart, ChevronRight, ImagePlus, Play } from 'lucide-react'
 import AppLayout from '@/layouts/AppLayout'
 import banner from '@/assets/modes/training-day.webp'
 
@@ -19,6 +19,8 @@ export default function Recaps({ current, months }: Props) {
           <Play aria-hidden size={22} />
         </span>
       </Link>
+
+      <Link href="/recap/media" className="mt-2 flex min-h-12 items-center justify-between rounded-2xl bg-surface px-4 text-sm"><span className="flex items-center gap-3"><ImagePlus aria-hidden size={18} className="text-accent" />Photos and music for your recaps</span><ChevronRight aria-hidden size={18} className="text-accent" /></Link>
 
       <h2 className="mt-5 font-semibold">Past months</h2>
       <ul className="mt-2 space-y-2">
