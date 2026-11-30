@@ -26,6 +26,7 @@ const groups: { title: string; items: Item[] }[] = [
       { href: '/lifting/progression', label: 'Progression', hint: 'What to lift next, and projections', Icon: TrendingUp },
       { href: '/lifting/routines', label: 'Routines', hint: 'Your Hevy routines with last numbers', Icon: ListChecks },
       { href: '/lifting/best', label: 'Best lifts', hint: 'Records, notes and cues per exercise', Icon: Trophy },
+      { href: '/lifting/goals', label: 'Lift goals', hint: 'Targets, 3 and 6 month predictions, trophies', Icon: Target },
     ],
   },
   {

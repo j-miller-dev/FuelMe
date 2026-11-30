@@ -8,6 +8,7 @@ namespace App\Domain\Progress;
  * streak counter, and a quiet week shows nothing at all.
  *
  *  - PR: a lift where a session beat everything logged earlier (first log of a lift is a baseline, never a PR). Estimated 1RM is an estimate.
+ *  - Goal reached: a lift goal you set, met by a real working set (today or yesterday).
  *  - Volume best: a session whose volume beat every earlier session of the same name (needs 3 earlier ones to mean anything).
  *  - Milestones: lifetime tonnes lifted and number of sessions crossing round numbers.
  *  - Last week (shown Mon-Wed): every planned session done, protein on target most days, most days logged, sleep near target most nights.
@@ -23,7 +24,7 @@ final class Achievements
     private const MIN_EARLIER_SAME_TITLE = 3;
 
     /**
-     * @param array{today:string,cards:list<array<string,mixed>>,week:?array<string,mixed>,dismissed?:list<string>} $in cards newest first
+     * @param array{today:string,cards:list<array<string,mixed>>,week:?array<string,mixed>,dismissed?:list<string>,goals?:list<array{id:string,title:string,kg:float,reps:int,date:string}>} $in cards newest first
      * @return list<array{key:string,kind:string,icon:string,title:string,detail:string,date:string,rank:int}>
      */
     public static function build(array $in): array
@@ -48,6 +49,12 @@ final class Achievements
         }
         if ($in['week'] !== null && $today <= date('Y-m-d', strtotime($in['week']['end'] . ' +' . self::WEEK_SHOWN_DAYS . ' days'))) {
             $items = array_merge($items, self::weekWins($in['week']));
+        }
+
+        foreach ($in['goals'] ?? [] as $g) {   // a goal YOU set, met by a real working set; the best card there is
+            if ($g['date'] >= $since && $g['date'] <= $today) {
+                $items[] = self::item('goal:' . $g['id'] . ':' . $g['date'], 'goal', 'trophy', 'Goal reached: ' . $g['title'], self::n($g['kg']) . ' kg for ' . $g['reps'] . ' reps. You set it, you did it.', $g['date'], 0);
+            }
         }
 
         $dismissed = array_flip($in['dismissed'] ?? []);

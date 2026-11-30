@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 /** Gathers the numbers the pure Achievements rules need. Read-only apart from remembering what you swiped away. */
 class AchievementsService
 {
-    public function __construct(private HitStripService $strip) {}
+    public function __construct(private HitStripService $strip, private \App\Services\Hevy\GoalsService $goals, private \App\Services\Hevy\StrengthService $strength) {}
 
     /** @param list<array<string,mixed>> $cards session cards newest first (may be empty without Hevy) @return list<array<string,mixed>> */
     public function forUser(User $user, string $today, array $cards): array
@@ -19,7 +19,9 @@ class AchievementsService
         $end = date('Y-m-d', strtotime($start . ' +6 days'));
         $week = $today <= date('Y-m-d', strtotime($end . ' +' . Achievements::WEEK_SHOWN_DAYS . ' days')) ? $this->week($user, $start, $end) : null;
 
-        return Achievements::build(['today' => $today, 'cards' => $cards, 'week' => $week, 'dismissed' => $dismissed]);
+        $goals = $this->goals->reachedGoals($user, $this->strength->sessions($user, 3650));
+
+        return Achievements::build(['today' => $today, 'cards' => $cards, 'week' => $week, 'dismissed' => $dismissed, 'goals' => $goals]);
     }
 
     /** @param list<string> $keys */

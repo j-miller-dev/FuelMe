@@ -13,7 +13,7 @@ class LiftsService
 {
     public const KINDS = ['cue', 'worked', 'note'];
 
-    public function __construct(private StrengthService $strength, private PrincipleService $principles, private ProgressionService $progression) {}
+    public function __construct(private StrengthService $strength, private PrincipleService $principles, private ProgressionService $progression, private GoalsService $goals) {}
 
     private function today(User $u): string
     {
@@ -86,6 +86,7 @@ class LiftsService
             'beat_the_log' => $last ? Strength::beatTheLog($last, (float) config('fuel.hevy.plate_step_kg')) : [],
             'recent' => $recent,
             'notes' => $notes,
+            'goal_card' => $this->goals->card($user, $this->progression->context($user), $id, $title),
             'principles' => array_map(fn ($c) => ['id' => $c['id'], 'title' => $c['title'], 'source' => $c['source'], 'stance' => $c['stance'], 'body' => mb_substr($c['body'], 0, 400)], $cards),
         ];
     }

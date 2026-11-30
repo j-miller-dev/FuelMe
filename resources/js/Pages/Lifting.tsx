@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
+import { Target } from 'lucide-react'
 import { MuscleHeat } from '@/components/lifting/MuscleMap'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import AppLayout from '@/layouts/AppLayout'
@@ -70,6 +71,7 @@ export default function Lifting({ connection, data, insights, ramp, rampNow, tod
       <Head title="Lifting" />
       <header><h1 className="text-lg font-semibold">Lifting</h1></header>
       <LiftingNav current="lifting" />
+      <Link href="/lifting/goals" className="mt-2 flex min-h-11 items-center gap-2 rounded-2xl bg-surface px-4 text-sm font-medium active:bg-raised"><Target className="size-4 text-accent" aria-hidden />Lift goals and 3 / 6 month predictions</Link>
       <p className="mt-1 text-sm text-muted">Your Hevy workouts, read-only. FUEL never changes anything in Hevy. Strength numbers are estimates, not measurements of muscle.</p>
 
       {!connection ? (

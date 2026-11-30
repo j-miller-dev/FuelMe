@@ -57,3 +57,10 @@ it('leaves out what you already swiped away', function () {
 
     expect(Achievements::build(['today' => '2026-11-24', 'cards' => acCards($s), 'week' => null, 'dismissed' => ['pr:2026-11-23:B']]))->toBe([]);
 });
+
+it('celebrates a goal you set when a real set met it, today or yesterday only, and ranks it first', function () {
+    $g = [['id' => 'b', 'title' => 'Bench Press (Barbell)', 'kg' => 100.0, 'reps' => 8, 'date' => '2026-11-24']];
+    $a = Achievements::build(['today' => '2026-11-24', 'cards' => [], 'week' => null, 'goals' => $g]);
+    expect($a)->toHaveCount(1)->and($a[0]['kind'])->toBe('goal')->and($a[0]['rank'])->toBe(0)->and($a[0]['title'])->toBe('Goal reached: Bench Press (Barbell)')->and($a[0]['detail'])->toContain('100 kg for 8 reps');
+    expect(Achievements::build(['today' => '2026-11-26', 'cards' => [], 'week' => null, 'goals' => $g]))->toBe([]);
+});

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Head, Link } from '@inertiajs/react'
-import { ChevronRight, StickyNote, Trophy } from 'lucide-react'
+import { ChevronRight, StickyNote, Target, Trophy } from 'lucide-react'
 import { ExerciseThumb } from '@/components/lifting/ExerciseArt'
 import LiftingNav from '@/components/lifting/LiftingNav'
 import AppLayout from '@/layouts/AppLayout'
@@ -32,6 +32,7 @@ export default function BestLifts({ connected, board }: Props) {
         <h1 className="flex items-center gap-2 text-lg font-semibold"><Trophy className="size-5 text-accent" aria-hidden />Best lifts</h1>
       </header>
       <LiftingNav current="best" />
+      <Link href="/lifting/goals" className="mt-2 flex min-h-11 items-center gap-2 rounded-2xl bg-surface px-4 text-sm font-medium active:bg-raised"><Target className="size-4 text-accent" aria-hidden />Lift goals and 3 / 6 month predictions<ChevronRight className="ml-auto size-4 text-muted" aria-hidden /></Link>
       <p className="mt-1 text-sm text-muted">Your records from every synced Hevy session. Read-only: FUEL never changes anything in Hevy.</p>
 
       {!connected || !board ? (

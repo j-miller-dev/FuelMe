@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Head, Link, router, useForm } from '@inertiajs/react'
 import { ArrowLeft, Trash2 } from 'lucide-react'
+import LiftGoalCard, { type GoalCardData } from '@/components/lifting/LiftGoalCard'
 import { ExerciseArt } from '@/components/lifting/ExerciseArt'
 import { ExerciseMuscles } from '@/components/lifting/MuscleMap'
 import AppLayout from '@/layouts/AppLayout'
@@ -19,7 +20,7 @@ interface Exercise {
   id: string; title: string; muscle: string | null; secondary: string[]; step: { kg: number; custom: boolean }; records: Records | null
   status: { status: 'not_enough_data' | 'progressing' | 'holding' | 'stalled' | 'down'; sessions: number; latest_e1rm: number | null; best_e1rm: number | null } | null
   trend: { date: string; e1rm: number }[]; beat_the_log: { kg: number; reps: number; label: string }[]
-  recent: { date: string; deload: boolean; sets: SetRow[] }[]; notes: Note[]; principles: Card[]
+  recent: { date: string; deload: boolean; sets: SetRow[] }[]; notes: Note[]; principles: Card[]; goal_card?: GoalCardData
 }
 
 const STATUS = { progressing: 'Progressing', holding: 'Holding', stalled: 'Stalled', down: 'Down on your best', not_enough_data: 'Not enough data yet (needs 3 sessions)' } as const
@@ -118,6 +119,8 @@ export default function ExercisePage({ exercise: e }: { exercise: Exercise }) {
       </header>
       <ExerciseArt title={e.title} />
       <ExerciseMuscles primary={e.muscle} secondary={e.secondary ?? []} />
+
+      {e.goal_card ? <div className="mt-3"><LiftGoalCard card={e.goal_card} /></div> : null}
 
       {r ? (
         <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Records">
