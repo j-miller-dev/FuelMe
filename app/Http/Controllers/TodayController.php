@@ -67,6 +67,7 @@ class TodayController extends Controller
             'recovery' => $date === $today ? app(\App\Services\RecoveryService::class)->compact($user) : null,
             'water' => $this->water($user, $date, $profile->sex),
             'creatine' => SupplementController::state($user, 'creatine', $date),
+            'habits' => app(\App\Services\ConsistencyService::class)->habitsFor($user, $date),
             'strip' => $strip->forUser($user, $today),
             'logs' => $logs->map->toPayload()->values(),
             'previous' => ['date' => $prev, 'count' => $prevLogs->count(), 'kcal' => (int) round($prevLogs->sum('kcal'))],

@@ -23,6 +23,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [TodayController::class, 'show'])->name('home');
     Route::get('/progress', [ProgressController::class, 'show'])->name('progress');
+    Route::get('/consistency', [\App\Http\Controllers\ConsistencyController::class, 'show'])->name('consistency');
+    Route::put('/habits/{habit}/{date}', [\App\Http\Controllers\ConsistencyController::class, 'habit'])->middleware('throttle:60,1')->name('habits.set');
     Route::inertia('/more', 'More')->name('more');
     Route::inertia('/timer', 'Timer')->name('timer');
     Route::post('/weights', [ProgressController::class, 'weigh'])->middleware('throttle:60,1')->name('weights.store');

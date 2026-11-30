@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 const tabs: { href: string; label: string; Icon: LucideIcon; match: string[] }[] = [
   { href: '/', label: 'Today', Icon: Flame, match: ['/'] },
   { href: '/training', label: 'Training', Icon: Dumbbell, match: ['/training', '/lifting', '/timer'] },
-  { href: '/progress', label: 'Progress', Icon: LineChart, match: ['/progress', '/review', '/recovery', '/watch'] },
+  { href: '/progress', label: 'Progress', Icon: LineChart, match: ['/progress', '/review', '/consistency', '/recovery', '/watch'] },
   { href: '/meals', label: 'Food', Icon: Utensils, match: ['/meals', '/foods', '/shopping'] },
   { href: '/more', label: 'More', Icon: Menu, match: ['/more', '/plan', '/targets', '/profile', '/coach', '/principles', '/settings'] },
 ]
