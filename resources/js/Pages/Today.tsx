@@ -14,6 +14,7 @@ import { PrincipleCard, type PrincipleToday } from '@/components/today/Principle
 import { CreatineCard, type Creatine } from '@/components/today/CreatineCard'
 import { WaterCard, type Water } from '@/components/today/WaterCard'
 import { DailyChecks, type Habits } from '@/components/today/DailyChecks'
+import { RecapBanner } from '@/components/recap/RecapBanner'
 import { TrainingCard } from '@/components/today/TrainingCard'
 import type { TrainingProps } from '@/lib/training'
 import { SLOTS, SLOT_LABEL, slotForHour, totals, type LogRow, type Slot } from '@/lib/food'
@@ -27,7 +28,7 @@ interface Props {
   target: { kcal: number; protein: number; carbs: number; fat: number }
   logs: LogRow[]; previous: { date: string; count: number; kcal: number }
   calibrating: boolean; serverHour: number; weighedToday: boolean; training: TrainingProps
-  strip: Strip; water: Water; creatine: Creatine; habits: Habits; readiness: Readiness | null; recovery?: RecoveryCompact | null; sessionCard?: LiftCard | null; achievements?: Achievement[]; principle: PrincipleToday | null
+  strip: Strip; water: Water; creatine: Creatine; habits: Habits; recap?: { month: string; label: string } | null; readiness: Readiness | null; recovery?: RecoveryCompact | null; sessionCard?: LiftCard | null; achievements?: Achievement[]; principle: PrincipleToday | null
   estimate: { kind: 'on_target' | 'under' | 'over'; kcal: number } | null
   consistency: { counted: number; total: number; exact: number; within15: number } | null
   nudge: { lowDays: number; loggedDays: number; gapKcal: number; gapProtein: number; adds: { name: string; grams: number; unit: string; kcal: number; protein: number }[] } | null
@@ -103,6 +104,7 @@ export default function Today(p: Props) {
       {p.isToday && p.achievements?.length ? <AchievementCard items={p.achievements} /> : null}
       <MacroRings eaten={t} target={p.target} />
       <CreatineCard c={p.creatine} date={p.date} />
+      {p.recap ? <RecapBanner month={p.recap.month} label={p.recap.label} /> : null}
       <DailyChecks key={p.date} h={p.habits} date={p.date} />
       {p.isToday ? <HitStrip strip={p.strip} energyLabel={u} fmt={(k) => fmtEnergy(k, unit)} /> : null}
       {p.isToday && p.consistency && p.consistency.total > 0 ? <p className="mt-2 text-xs text-muted">{p.consistency.counted} of the last {p.consistency.total} days counted, {p.consistency.within15} within 15% of target. A rough day still counts.</p> : null}

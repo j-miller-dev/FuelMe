@@ -75,10 +75,10 @@ it('never sends the same reminder twice, and keeps one person\'s devices apart',
 
 it('saves which reminders you want', function () {
     $u = loggedInUser();
-    expect(app(PushService::class)->prefs($u))->toBe(['session_fuel' => true, 'checkin' => true]);
+    expect(app(PushService::class)->prefs($u))->toBe(['session_fuel' => true, 'checkin' => true, 'recap' => true]);
 
     $this->actingAs($u)->put('/push/prefs', ['session_fuel' => false, 'checkin' => true])->assertRedirect();
-    expect(app(PushService::class)->prefs($u->fresh()))->toBe(['session_fuel' => false, 'checkin' => true]);
+    expect(app(PushService::class)->prefs($u->fresh()))->toBe(['session_fuel' => false, 'checkin' => true, 'recap' => true]);
 });
 
 it('sends the pre-session meal reminder once, at the right time, and not when switched off', function () {

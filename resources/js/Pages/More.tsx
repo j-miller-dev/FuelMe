@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react'
-import { Bell, BookOpen, Sparkles, CalendarRange, ChevronRight, ClipboardCheck, Database, Dumbbell, HeartPulse, Info, ListChecks, ListTodo, type LucideIcon, MessageCircle, ShieldCheck, ShoppingCart, Target, Timer, TrendingUp, Trophy, User, Utensils, Watch } from 'lucide-react'
+import { Bell, BookOpen, CalendarHeart, Sparkles, CalendarRange, ChevronRight, ClipboardCheck, Database, Dumbbell, HeartPulse, Info, ListChecks, ListTodo, type LucideIcon, MessageCircle, ShieldCheck, ShoppingCart, Target, Timer, TrendingUp, Trophy, User, Utensils, Watch } from 'lucide-react'
 import AppLayout from '@/layouts/AppLayout'
 
 interface Item { href: string; label: string; hint: string; Icon: LucideIcon }
@@ -8,6 +8,7 @@ const groups: { title: string; items: Item[] }[] = [
     title: 'Coach and review',
     items: [
       { href: '/coach', label: 'Ask the coach', hint: 'Questions about your own numbers', Icon: MessageCircle },
+      { href: '/recap', label: 'Monthly recap', hint: 'Your month as a story', Icon: CalendarHeart },
       { href: '/consistency', label: 'Consistency', hint: 'Year grid, XP and level', Icon: Sparkles },
       { href: '/recovery', label: 'Recovery and deload', hint: 'Sleep, HRV, load and deload weeks', Icon: HeartPulse },
       { href: '/watch', label: 'Watch data', hint: 'Intervals.icu sync', Icon: Watch },

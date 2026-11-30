@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { api } from '@/lib/http'
 import { currentSubscription, disablePush, enablePush, pushSupported } from '@/lib/push'
 
-interface Props { configured: boolean; publicKey: string | null; devices: number; prefs: { session_fuel: boolean; checkin: boolean } }
+interface Props { configured: boolean; publicKey: string | null; devices: number; prefs: { session_fuel: boolean; checkin: boolean; recap: boolean } }
 
 export default function Notifications({ configured, publicKey, devices, prefs }: Props) {
   const [here, setHere] = useState<boolean | null>(null)   // is THIS device subscribed
@@ -15,7 +15,7 @@ export default function Notifications({ configured, publicKey, devices, prefs }:
   useEffect(() => { void currentSubscription().then((s) => setHere(!!s)).catch(() => setHere(false)) }, [])
 
   const run = async (fn: () => Promise<string | null | void>) => { setBusy(true); setMsg(null); try { const m = await fn(); if (m) setMsg(m) } catch (e) { setMsg(e instanceof Error ? e.message : 'Something went wrong.') } finally { setBusy(false) } }
-  const toggle = (k: 'session_fuel' | 'checkin') => router.put('/push/prefs', { ...prefs, [k]: !prefs[k] }, { preserveScroll: true })
+  const toggle = (k: 'session_fuel' | 'checkin' | 'recap') => router.put('/push/prefs', { ...prefs, [k]: !prefs[k] }, { preserveScroll: true })
 
   return (
     <AppLayout>
@@ -45,7 +45,7 @@ export default function Notifications({ configured, publicKey, devices, prefs }:
       {configured ? (
         <section className="mt-3 rounded-2xl bg-surface p-4" aria-label="Which reminders">
           <h2 className="font-semibold">Which reminders</h2>
-          {([['session_fuel', 'Pre-session meal', 'About 3 hours before a session that has a start time, between 6:00 and 21:30.'], ['checkin', 'Weekly check-in ready', 'Sunday evening, only when the check-in has a proposal to look at.']] as const).map(([k, title, text]) => (
+          {([['session_fuel', 'Pre-session meal', 'About 3 hours before a session that has a start time, between 6:00 and 21:30.'], ['checkin', 'Weekly check-in ready', 'Sunday evening, only when the check-in has a proposal to look at.'], ['recap', 'Monthly recap ready', 'On the 1st, when last month\'s story is ready to watch.']] as const).map(([k, title, text]) => (
             <label key={k} className="mt-3 flex min-h-11 items-start gap-3 text-sm">
               <input type="checkbox" checked={prefs[k]} onChange={() => toggle(k)} className="mt-1 h-5 w-5" />
               <span><span className="font-medium">{title}</span><span className="block text-xs text-muted">{text}</span></span>

@@ -15,13 +15,13 @@ class PushService
         return (string) config('fuel.push.public_key') !== '' && (string) config('fuel.push.private_key') !== '';
     }
 
-    /** @return array{session_fuel:bool,checkin:bool} */
+    /** @return array{session_fuel:bool,checkin:bool,recap:bool} */
     public function prefs(User $user): array
     {
         $p = $user->profile?->push_prefs;
         $p = is_string($p) ? json_decode($p, true) : $p;
 
-        return ['session_fuel' => (bool) ($p['session_fuel'] ?? true), 'checkin' => (bool) ($p['checkin'] ?? true)];
+        return ['session_fuel' => (bool) ($p['session_fuel'] ?? true), 'checkin' => (bool) ($p['checkin'] ?? true), 'recap' => (bool) ($p['recap'] ?? true)];
     }
 
     public function subscribed(User $user): bool

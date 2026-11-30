@@ -63,3 +63,15 @@ body {
 .sp-fade { opacity: 0; animation: sp-fade .6s ease-out var(--d, 0s) forwards; }
 .sp-bar { transform-origin: left; transform: scaleX(0); animation: sp-bar 1.9s linear .1s forwards; }
 .sp-drift { animation: sp-drift 2.6s ease-out forwards; }
+
+/* Monthly recap story. Always dark, like the splash. Motion is switched off by the global reduced-motion rule, and the content is visible without it. */
+@keyframes rc-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes rc-pop { 0% { opacity: 0; transform: scale(0.6); } 60% { opacity: 1; transform: scale(1.08); } 100% { opacity: 1; transform: none; } }
+@keyframes rc-drift { from { transform: scale(1.1) translate(-1.5%, 0); } to { transform: scale(1.22) translate(1.5%, -2%); } }
+@keyframes rc-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+@keyframes rc-spark { 0% { opacity: 0; transform: translateY(0) scale(0.4); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-170px) scale(1.1); } }
+.rc-rise { animation: rc-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
+.rc-pop { animation: rc-pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; animation-delay: var(--d, 0s); }
+.rc-drift { animation: rc-drift 14s ease-in-out infinite alternate; }
+.rc-glow { animation: rc-glow 3.2s ease-in-out infinite; }
+.rc-spark { animation: rc-spark 3.4s ease-out infinite; animation-delay: var(--d, 0s); }

@@ -76,6 +76,23 @@ class ConsistencyService
         ];
     }
 
+    /**
+     * Graded days for the given dates, read fresh (nothing is frozen or stored). Used by the monthly recap.
+     *
+     * @param list<string> $dates
+     * @return list<array{date:string,hits:array<string,?bool>,xp:int}>
+     */
+    public function daysFor(User $user, array $dates, string $today): array
+    {
+        $out = [];
+        foreach ($this->raw($user, $dates, $today) as $d => $r) {
+            $h = Consistency::grade($r)['hits'];
+            $out[] = ['date' => $d, 'hits' => $h, 'xp' => Consistency::xp($h)];
+        }
+
+        return $out;
+    }
+
     /** @return array{sun:bool,vitd:bool} */
     public function habitsFor(User $user, string $date): array
     {

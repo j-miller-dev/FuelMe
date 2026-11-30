@@ -45,8 +45,8 @@ class PushController extends Controller
 
     public function prefs(Request $request): RedirectResponse
     {
-        $d = $request->validate(['session_fuel' => ['required', 'boolean'], 'checkin' => ['required', 'boolean']]);
-        $request->user()->profile()->update(['push_prefs' => ['session_fuel' => (bool) $d['session_fuel'], 'checkin' => (bool) $d['checkin']]]);
+        $d = $request->validate(['session_fuel' => ['required', 'boolean'], 'checkin' => ['required', 'boolean'], 'recap' => ['sometimes', 'boolean']]);
+        $request->user()->profile()->update(['push_prefs' => ['session_fuel' => (bool) $d['session_fuel'], 'checkin' => (bool) $d['checkin'], 'recap' => (bool) ($d['recap'] ?? true)]]);
 
         return back();
     }

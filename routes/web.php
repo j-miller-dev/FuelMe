@@ -23,6 +23,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [TodayController::class, 'show'])->name('home');
     Route::get('/progress', [ProgressController::class, 'show'])->name('progress');
+    Route::get('/recap', [\App\Http\Controllers\RecapController::class, 'index'])->name('recap');
+    Route::get('/recap/{month}', [\App\Http\Controllers\RecapController::class, 'show'])->name('recap.show');
+    Route::post('/recap/{month}/rebuild', [\App\Http\Controllers\RecapController::class, 'rebuild'])->middleware('throttle:10,1')->name('recap.rebuild');
     Route::get('/consistency', [\App\Http\Controllers\ConsistencyController::class, 'show'])->name('consistency');
     Route::put('/habits/{habit}/{date}', [\App\Http\Controllers\ConsistencyController::class, 'habit'])->middleware('throttle:60,1')->name('habits.set');
     Route::inertia('/more', 'More')->name('more');
