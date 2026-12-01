@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Domain\Recap\YoutubeLink;
 use App\Models\User;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Http\UploadedFile;
@@ -67,50 +66,6 @@ class RecapMediaService
         return ['ok' => true];
     }
 
-    /**
-     * Add a YouTube video as a track. It is played by YouTube's embedded player, never downloaded. YouTube's oEmbed answers 401/403 for videos that
-     * cannot be embedded and 404 for ones that do not exist; a network failure does not block adding (the title can be typed).
-     *
-     * @return array{ok:bool,message?:string}
-     */
-    public function addYoutube(User $user, string $url, ?string $title, ?string $credit): array
-    {
-        $id = YoutubeLink::id($url);
-        if ($id === null) {
-            return ['ok' => false, 'message' => 'That does not look like a YouTube video link.'];
-        }
-        if (DB::table('recap_tracks')->where('user_id', $user->id)->count() >= self::MAX_TRACKS) {
-            return ['ok' => false, 'message' => 'You have ' . self::MAX_TRACKS . ' tracks already. Delete some first.'];
-        }
-        if (DB::table('recap_tracks')->where('user_id', $user->id)->where('youtube_id', $id)->exists()) {
-            return ['ok' => false, 'message' => 'That video is already in your list.'];
-        }
-        $name = null;
-        $author = null;
-        try {
-            $r = Http::timeout(6)->get('https://www.youtube.com/oembed', ['url' => "https://www.youtube.com/watch?v={$id}", 'format' => 'json']);
-            if (in_array($r->status(), [401, 403], true)) {
-                return ['ok' => false, 'message' => 'The owner of that video does not allow it to be played in other apps. Pick another one.'];
-            }
-            if ($r->status() === 404) {
-                return ['ok' => false, 'message' => 'YouTube could not find that video (it may be private or deleted).'];
-            }
-            if ($r->successful()) {
-                $name = (string) $r->json('title');
-                $author = (string) $r->json('author_name');
-            }
-        } catch (\Throwable) {
-            // offline or blocked: carry on with what was typed
-        }
-        $title = trim((string) ($title ?: $name));
-        if ($title === '') {
-            return ['ok' => false, 'message' => 'Could not read the title. Type one in.'];
-        }
-        DB::table('recap_tracks')->insert(['user_id' => $user->id, 'title' => mb_substr($title, 0, 80), 'artist' => $author ? mb_substr($author, 0, 80) : null, 'credit' => $credit, 'youtube_id' => $id, 'path' => null, 'mime' => null, 'bytes' => null, 'created_at' => now(), 'updated_at' => now()]);
-
-        return ['ok' => true];
-    }
-
     public function delete(User $user, string $table, int $id): bool
     {
         $row = DB::table($table)->where('user_id', $user->id)->where('id', $id)->first();
@@ -135,6 +90,6 @@ class RecapMediaService
     /** @return list<array<string,mixed>> */
     public function tracks(User $user): array
     {
-        return DB::table('recap_tracks')->where('user_id', $user->id)->orderBy('id')->get()->map(fn ($t) => ['id' => (int) $t->id, 'title' => $t->title, 'artist' => $t->artist, 'credit' => $t->credit, 'url' => $t->youtube_id ? null : "/recap/tracks/{$t->id}", 'yt' => $t->youtube_id, 'mb' => $t->bytes ? round($t->bytes / 1048576, 1) : null])->all();
+        return DB::table('recap_tracks')->where('user_id', $user->id)->orderBy('id')->get()->map(fn ($t) => ['id' => (int) $t->id, 'title' => $t->title, 'artist' => $t->artist, 'credit' => $t->credit, 'url' => "/recap/tracks/{$t->id}", 'mb' => $t->bytes ? round($t->bytes / 1048576, 1) : null])->all();
     }
 }

@@ -45,15 +45,6 @@ class RecapMediaController extends Controller
         return response()->json($r['ok'] ? ['tracks' => $media->tracks($user)] : ['message' => $r['message']], $r['ok'] ? 201 : 422);
     }
 
-    public function storeYoutube(Request $request, RecapMediaService $media): JsonResponse
-    {
-        $user = $request->user();
-        $d = $request->validate(['url' => ['required', 'string', 'max:300'], 'title' => ['nullable', 'string', 'max:80'], 'credit' => ['nullable', 'string', 'max:300']]);
-        $r = $media->addYoutube($user, $d['url'], $d['title'] ?? null, $d['credit'] ?? null);
-
-        return response()->json($r['ok'] ? ['tracks' => $media->tracks($user)] : ['message' => $r['message']], $r['ok'] ? 201 : 422);
-    }
-
     public function destroyPhoto(Request $request, RecapMediaService $media, int $id): JsonResponse
     {
         abort_unless($media->delete($request->user(), 'recap_photos', $id), 404);

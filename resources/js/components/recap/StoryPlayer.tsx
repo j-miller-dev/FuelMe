@@ -1,7 +1,6 @@
 import { ChevronLeft, ChevronRight, Music, Pause, Play, RotateCcw, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ExerciseThumb } from '@/components/lifting/ExerciseArt'
-import { YoutubeAudio, type YtHandle } from '@/components/recap/YoutubeAudio'
 import { bars, COUNT_MS, countValue, defaultTrack, fade, formatCount, photoPlan, type PhotoRef, SLIDE_MS, step } from '@/lib/recapStory'
 import trainingDay from '@/assets/modes/training-day.webp'
 import resistance from '@/assets/modes/resistance.webp'
@@ -17,7 +16,7 @@ export interface RecapSlide {
   kind: string; title: string; sub: string | null; items: RecapItem[]; art: string | null
   big: { text?: string; value?: number; decimals?: number; suffix?: string }
 }
-export interface RecapTrack { id: number; title: string; artist: string | null; credit: string | null; url: string | null; yt: string | null }
+export interface RecapTrack { id: number; title: string; artist: string | null; credit: string | null; url: string }
 export interface Recap { month: string; label: string; partial: boolean; empty: boolean; slides: RecapSlide[] }
 
 const ART: Record<string, string> = { 'training-day': trainingDay, resistance, bjj, hiit, norwegian, 'phase-1': tension, 'phase-2': overload, 'phase-3': heavy }
@@ -73,17 +72,14 @@ export function StoryPlayer({ recap, photos = [], tracks = [], onClose, onRebuil
   // Photos behind slides, and music. Both are optional: with none of either, the story looks and plays as before.
   const plan = useMemo(() => photoPlan(recap.slides.map((x) => x.kind), photos), [recap.slides, photos])
   const audio = useRef<HTMLAudioElement | null>(null)
-  const yt = useRef<YtHandle | null>(null)
   const [track, setTrack] = useState(() => defaultTrack(recap.month, tracks.length))
   const [soundOn, setSoundOn] = useState(true)
   useEffect(() => { try { setSoundOn(localStorage.getItem(SOUND_KEY) !== 'off') } catch { /* default on */ } }, [])
   const toggleSound = () => { const next = !soundOn; setSoundOn(next); try { localStorage.setItem(SOUND_KEY, next ? 'on' : 'off') } catch { /* ignore */ } }
 
-  // One small adapter over whichever source is playing (an uploaded file, or YouTube's embedded player).
+  // One small adapter over the playing file.
   const out = useCallback(() => {
-    const y = yt.current
     const a = audio.current
-    if (y) return { get: () => y.volume(), set: (v: number) => y.setVolume(v), play: () => { y.play(); return Promise.resolve() }, pause: () => y.pause(), paused: () => y.isPaused() }
     if (a) return { get: () => a.volume, set: (v: number) => { a.volume = Math.min(1, Math.max(0, v)) }, play: () => a.play(), pause: () => a.pause(), paused: () => a.paused }
     return null
   }, [])
@@ -166,7 +162,7 @@ export function StoryPlayer({ recap, photos = [], tracks = [], onClose, onRebuil
       <div key={`g${index}`} className="rc-glow pointer-events-none absolute -top-24 left-1/2 size-[28rem] -translate-x-1/2 rounded-full blur-3xl" style={{ background: look.c, opacity: 0.35 }} aria-hidden />
       {sparkle ? SPARKS.map((p, i) => <span key={`${index}-${i}`} className="rc-spark pointer-events-none absolute bottom-24 rounded-full" style={{ left: p.left, width: p.s, height: p.s, background: look.c, ['--d' as string]: p.d }} aria-hidden />) : null}
 
-      {cur && !cur.yt && cur.url ? <audio key={cur.id} ref={audio} src={cur.url} loop preload="auto" /> : null}
+      {cur ? <audio key={cur.id} ref={audio} src={cur.url} loop preload="auto" /> : null}
       {/* tap zones sit under the controls */}
       <div className="absolute inset-0 touch-none" onPointerDown={down} onPointerUp={up} onPointerCancel={() => { if (hold.current) window.clearTimeout(hold.current); setPaused(false) }} />
 
@@ -183,13 +179,13 @@ export function StoryPlayer({ recap, photos = [], tracks = [], onClose, onRebuil
           </div>
         </div>
 
-        <div key={index} className="flex flex-1 flex-col justify-center" style={{ paddingBottom: cur?.yt ? 212 : 0 }} aria-live="polite">
+        <div key={index} className="flex flex-1 flex-col justify-center" aria-live="polite">
           <p className="rc-rise text-sm font-semibold uppercase tracking-widest" style={{ color: look.c }}>{s.title}</p>
           <p className="rc-pop mt-2 text-[clamp(3rem,17vw,5.5rem)] font-black leading-none tracking-tight" style={{ ['--d' as string]: '0.15s' }}><Count big={s.big} run={!reduced} /></p>
           {s.sub ? <p className="rc-rise mt-3 max-w-xs text-base opacity-85" style={{ ['--d' as string]: '0.35s' }}>{s.sub}</p> : null}
           {s.items.length ? (
             <ul className="mt-6 space-y-2">
-              {(cur?.yt ? s.items.slice(0, 3) : s.items).map((it, i) => (
+              {s.items.map((it, i) => (
                 <li key={it.label + i} className="rc-rise flex items-center gap-3 rounded-2xl bg-white/10 px-3 py-2.5 backdrop-blur-sm" style={{ ['--d' as string]: `${0.5 + i * 0.12}s` }}>
                   {s.kind === 'prs' ? <ExerciseThumb title={it.label} size={40} /> : null}
                   <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold">{it.label}</span>{it.note ? <span className="block text-xs opacity-70">{it.note}</span> : null}</span>
@@ -201,7 +197,6 @@ export function StoryPlayer({ recap, photos = [], tracks = [], onClose, onRebuil
           {s.kind === 'outro' && onRebuild ? <button type="button" onClick={onRebuild} className="pointer-events-auto mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-white/10 px-4 text-sm"><RotateCcw aria-hidden size={16} />Rebuild this recap</button> : null}
         </div>
 
-        {cur?.yt ? <div className="pointer-events-auto absolute bottom-[8.5rem] left-6 z-10 shadow-xl"><YoutubeAudio ref={yt} key={cur.yt} videoId={cur.yt} onReady={tryPlay} /></div> : null}
         {cur ? (
           <div className="pointer-events-auto mb-2 flex items-center gap-2 text-xs opacity-80">
             {tracks.length > 1 ? (

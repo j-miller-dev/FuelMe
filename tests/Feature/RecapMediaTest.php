@@ -88,31 +88,3 @@ it('hands the recap only the photos from that month, plus your tracks', function
     $this->get("/recap/{$prev}")->assertOk()->assertInertia(fn ($p) => $p->has('photos', 1)->where('photos.0.date', $prev . '-10')->has('tracks', 0));
 });
 
-it('adds a YouTube link as a track, filling the title from YouTube, without storing a file', function () {
-    Storage::fake('local');
-    \Illuminate\Support\Facades\Http::fake(['www.youtube.com/oembed*' => \Illuminate\Support\Facades\Http::response(['title' => 'Cool Techno Mix', 'author_name' => 'Some Channel'], 200)]);
-    $this->actingAs($u = loggedInUser());
-    $r = $this->postJson('/recap/tracks/youtube', ['url' => 'https://youtu.be/dQw4w9WgXcQ?si=abc'])->assertCreated();
-    expect($r->json('tracks.0'))->toMatchArray(['title' => 'Cool Techno Mix', 'artist' => 'Some Channel', 'yt' => 'dQw4w9WgXcQ', 'url' => null]);
-    expect(Storage::disk('local')->allFiles())->toBe([]);
-    $this->postJson('/recap/tracks/youtube', ['url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'])->assertStatus(422);   // same video twice
-    $id = $r->json('tracks.0.id');
-    $this->get("/recap/tracks/{$id}")->assertNotFound();    // nothing to stream
-    $this->deleteJson("/recap/tracks/{$id}")->assertOk();
-});
-
-it('says why a YouTube link cannot be used', function () {
-    $this->actingAs(loggedInUser());
-    $this->postJson('/recap/tracks/youtube', ['url' => 'https://example.com/x'])->assertStatus(422)->assertJsonPath('message', fn ($m) => str_contains($m, 'YouTube'));
-    \Illuminate\Support\Facades\Http::fake(['www.youtube.com/oembed*' => \Illuminate\Support\Facades\Http::sequence()->push('', 401)->push('', 404)]);
-    $this->postJson('/recap/tracks/youtube', ['url' => 'dQw4w9WgXcQ'])->assertStatus(422)->assertJsonPath('message', fn ($m) => str_contains($m, 'does not allow'));
-    $this->postJson('/recap/tracks/youtube', ['url' => 'dQw4w9WgXcQ'])->assertStatus(422)->assertJsonPath('message', fn ($m) => str_contains($m, 'could not find'));
-    expect(DB::table('recap_tracks')->count())->toBe(0);
-});
-
-it('still lets you add a link when YouTube cannot be reached, if you type a title', function () {
-    \Illuminate\Support\Facades\Http::fake(fn () => throw new \Illuminate\Http\Client\ConnectionException('offline'));
-    $this->actingAs(loggedInUser());
-    $this->postJson('/recap/tracks/youtube', ['url' => 'dQw4w9WgXcQ'])->assertStatus(422)->assertJsonPath('message', fn ($m) => str_contains($m, 'title'));
-    $this->postJson('/recap/tracks/youtube', ['url' => 'dQw4w9WgXcQ', 'title' => 'My pick'])->assertCreated();
-});

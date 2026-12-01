@@ -26,7 +26,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/recap/media', [\App\Http\Controllers\RecapMediaController::class, 'index'])->name('recap.media');
     Route::post('/recap/photos', [\App\Http\Controllers\RecapMediaController::class, 'storePhoto'])->middleware('throttle:60,1')->name('recap.photos.store');
     Route::post('/recap/tracks', [\App\Http\Controllers\RecapMediaController::class, 'storeTrack'])->middleware('throttle:20,1')->name('recap.tracks.store');
-    Route::post('/recap/tracks/youtube', [\App\Http\Controllers\RecapMediaController::class, 'storeYoutube'])->middleware('throttle:20,1')->name('recap.tracks.youtube');
     Route::get('/recap/photos/{id}', [\App\Http\Controllers\RecapMediaController::class, 'photo'])->whereNumber('id')->name('recap.photos.show');
     Route::get('/recap/tracks/{id}', [\App\Http\Controllers\RecapMediaController::class, 'track'])->whereNumber('id')->name('recap.tracks.show');
     Route::delete('/recap/photos/{id}', [\App\Http\Controllers\RecapMediaController::class, 'destroyPhoto'])->whereNumber('id')->name('recap.photos.destroy');

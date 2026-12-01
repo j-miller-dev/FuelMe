@@ -6,7 +6,7 @@ import { api, apiForm } from '@/lib/http'
 import { resizeForUpload } from '@/lib/imageResize'
 
 interface Photo { id: number; date: string; url: string }
-interface Track { id: number; title: string; artist: string | null; credit: string | null; url: string | null; yt: string | null; mb: number | null }
+interface Track { id: number; title: string; artist: string | null; credit: string | null; url: string; mb: number | null }
 interface Props { photos: Photo[]; tracks: Track[]; today: string; limits: { photos: number; tracks: number } }
 
 export default function RecapMedia(props: Props) {
@@ -17,7 +17,6 @@ export default function RecapMedia(props: Props) {
   const [msg, setMsg] = useState<string | null>(null)
   const [t, setT] = useState({ title: '', artist: '', credit: '' })
   const [file, setFile] = useState<File | null>(null)
-  const [link, setLink] = useState({ url: '', title: '' })
 
   const addPhotos = async (files: FileList | null) => {
     if (!files?.length) return
@@ -41,14 +40,6 @@ export default function RecapMedia(props: Props) {
       setTracks((await apiForm<{ tracks: Track[] }>('/recap/tracks', form)).tracks)
       setT({ title: '', artist: '', credit: '' }); setFile(null)
     } catch (e) { setMsg(e instanceof Error ? e.message : 'Upload failed.') } finally { setBusy(false) }
-  }
-  const addLink = async () => {
-    if (!link.url.trim()) { setMsg('Paste a YouTube link.'); return }
-    setBusy(true); setMsg(null)
-    try {
-      setTracks((await api<{ tracks: Track[] }>('/recap/tracks/youtube', { method: 'POST', body: { url: link.url.trim(), title: link.title.trim() || null } })).tracks)
-      setLink({ url: '', title: '' })
-    } catch (e) { setMsg(e instanceof Error ? e.message : 'Could not add that link.') } finally { setBusy(false) }
   }
   const del = async (kind: 'photos' | 'tracks', id: number) => {
     setMsg(null)
@@ -87,15 +78,8 @@ export default function RecapMedia(props: Props) {
 
       <section className="mt-4 rounded-2xl bg-surface p-4" aria-label="Music">
         <h2 className="flex items-center gap-2 font-semibold"><Music aria-hidden size={16} className="text-accent" />Music ({tracks.length}/{props.limits.tracks})</h2>
-        <p className="mt-1 text-xs text-muted">Add mp3, m4a, ogg or wav files up to 20 MB. Only use music you have the right to use: your own tracks, Pixabay Music (free to use in an app, no credit needed), or Kevin MacLeod's tracks (free, but you must credit him, so paste his credit line below). The credit is shown on the last slide.</p>
-        <div className="mt-3 rounded-xl bg-raised p-3">
-          <p className="text-sm font-semibold">Add a YouTube link</p>
-          <p className="mt-1 text-xs text-muted">It plays through YouTube's own small player, which stays visible on screen (YouTube requires that). Needs a connection, may show an ad, and only works for videos whose owner allows embedding.</p>
-          <label className="mt-2 block text-sm">Link<input value={link.url} onChange={(e) => setLink({ ...link, url: e.target.value })} inputMode="url" placeholder="https://youtu.be/..." className={input} /></label>
-          <label className="mt-2 block text-sm">Title (optional)<input value={link.title} maxLength={80} onChange={(e) => setLink({ ...link, title: e.target.value })} className={input} /></label>
-          <button type="button" onClick={addLink} disabled={busy} className="mt-3 min-h-12 w-full rounded-xl bg-accent px-4 text-sm font-semibold text-on-accent disabled:opacity-50">{busy ? 'Checking…' : 'Add link'}</button>
-        </div>
-        <p className="mt-4 text-sm font-semibold">Or upload a file</p>
+        <p className="mt-1 text-xs text-muted">Add mp3, m4a, ogg or wav files up to 20 MB. Only use music you have the right to use: your own tracks, Pixabay Music (free to use in an app, no credit needed), or Kevin MacLeod's tracks (free, but you must credit him, so paste his credit line below). The credit is shown on the last slide. Each month the reel picks one of your tracks (a different one most months); tap the track name in the reel to switch.</p>
+        <p className="mt-3 text-sm font-semibold">Upload a track</p>
         <label className="mt-1 block text-sm">File<input type="file" accept=".mp3,.m4a,.ogg,.wav,audio/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className={input + ' py-2'} /></label>
         <label className="mt-2 block text-sm">Title<input value={t.title} maxLength={80} onChange={(e) => setT({ ...t, title: e.target.value })} className={input} /></label>
         <label className="mt-2 block text-sm">Artist (optional)<input value={t.artist} maxLength={80} onChange={(e) => setT({ ...t, artist: e.target.value })} className={input} /></label>
@@ -105,10 +89,10 @@ export default function RecapMedia(props: Props) {
           {tracks.map((x) => (
             <li key={x.id} className="rounded-xl bg-raised p-3">
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0"><p className="truncate text-sm font-semibold">{x.title}</p><p className="truncate text-xs text-muted">{[x.artist, x.yt ? 'YouTube' : `${x.mb} MB`].filter(Boolean).join(' · ')}</p>{x.credit ? <p className="mt-1 text-xs text-muted">{x.credit}</p> : null}</div>
+                <div className="min-w-0"><p className="truncate text-sm font-semibold">{x.title}</p><p className="truncate text-xs text-muted">{[x.artist, `${x.mb} MB`].filter(Boolean).join(' · ')}</p>{x.credit ? <p className="mt-1 text-xs text-muted">{x.credit}</p> : null}</div>
                 <button type="button" onClick={() => del('tracks', x.id)} aria-label={`Delete ${x.title}`} className="grid size-11 shrink-0 place-items-center text-muted"><Trash2 aria-hidden size={16} /></button>
               </div>
-              {x.url ? <audio controls preload="none" src={x.url} className="mt-2 w-full" /> : x.yt ? <a href={`https://www.youtube.com/watch?v=${x.yt}`} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-accent underline">Open on YouTube</a> : null}
+              <audio controls preload="none" src={x.url} className="mt-2 w-full" />
             </li>
           ))}
         </ul>
