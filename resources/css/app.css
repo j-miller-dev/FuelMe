@@ -75,3 +75,16 @@ body {
 .rc-drift { animation: rc-drift 14s ease-in-out infinite alternate; }
 .rc-glow { animation: rc-glow 3.2s ease-in-out infinite; }
 .rc-spark { animation: rc-spark 3.4s ease-out infinite; animation-delay: var(--d, 0s); }
+
+@keyframes qt-slide-in { from { opacity: 0; transform: translateY(-120%); } 60% { opacity: 1; transform: translateY(6%); } to { opacity: 1; transform: none; } }
+@keyframes qt-slide-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-120%); } }
+@keyframes qt-shine-move { from { transform: translateX(0) skewX(-18deg); } to { transform: translateX(520%) skewX(-18deg); } }
+@keyframes qt-pop-in { 0% { transform: scale(0.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.qt-in { animation: qt-slide-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+.qt-out { animation: qt-slide-out 0.45s ease-in both; }
+.qt-shine { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent); animation: qt-shine-move 1.4s 0.5s ease-out both; }
+.qt-pop { animation: qt-pop-in 0.5s 0.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .qt-in, .qt-out { animation: none; }
+  .qt-shine, .qt-pop { animation: none; display: none; }
+}

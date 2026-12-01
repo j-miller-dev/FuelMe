@@ -1,6 +1,23 @@
 import { Head, Link } from '@inertiajs/react'
 import { Bell, BookOpen, CalendarHeart, Sparkles, CalendarRange, ChevronRight, ClipboardCheck, Database, Dumbbell, HeartPulse, Info, ListChecks, ListTodo, type LucideIcon, MessageCircle, ShieldCheck, ShoppingCart, Target, Timer, TrendingUp, Trophy, User, Utensils, Watch } from 'lucide-react'
+import { useState } from 'react'
 import AppLayout from '@/layouts/AppLayout'
+import { isHidden, loadState, saveState, turnOn } from '@/lib/quotes'
+
+function QuoteSetting() {
+  const [, bump] = useState(0)
+  const ls = (() => { try { return window.localStorage } catch { return null } })()
+  const st = loadState(ls)
+  const hidden = isHidden(st, Date.now())
+  const label = !hidden ? 'On: one quote a session' : st.off ? 'Off until you turn it on' : `Hidden until ${new Date(st.hiddenUntil ?? 0).toLocaleDateString()}`
+  return (
+    <section className="mt-6 rounded-2xl bg-surface p-4" aria-label="Inspiration quotes">
+      <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">Inspiration quotes</h2>
+      <p className="mt-1 text-sm">{label}</p>
+      {hidden ? <button type="button" onClick={() => { saveState(ls, turnOn(st)); try { window.sessionStorage.removeItem('fuel.quote.shown') } catch { /* ignore */ } bump((n) => n + 1) }} className="mt-2 min-h-11 rounded-xl bg-accent px-4 text-sm font-medium text-on-accent">Turn on</button> : null}
+    </section>
+  )
+}
 
 interface Item { href: string; label: string; hint: string; Icon: LucideIcon }
 const groups: { title: string; items: Item[] }[] = [
@@ -73,6 +90,7 @@ export default function More() {
           </ul>
         </section>
       ))}
+      <QuoteSetting />
     </AppLayout>
   )
 }

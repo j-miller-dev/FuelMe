@@ -2,6 +2,7 @@ import { Link, usePage } from '@inertiajs/react'
 import { Dumbbell, Flame, LineChart, type LucideIcon, Menu, Utensils } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { OutboxStatus } from '@/components/OutboxStatus'
+import { QuoteSlider } from '@/components/QuoteSlider'
 import { cn } from '@/lib/utils'
 
 /** `match` lists every path that should light the tab, so sub-pages (Lifting, Review, Shopping...) keep their parent tab active. */
@@ -21,6 +22,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
       <OutboxStatus />
+      <QuoteSlider />
       <main key={path} className="page-in flex-1 px-4 pb-44 pt-6">{children}</main>
       <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-10 border-t border-raised/80 bg-canvas/90 backdrop-blur-xl" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
         <ul className="mx-auto flex max-w-md px-1 pt-1">
