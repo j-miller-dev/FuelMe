@@ -84,7 +84,7 @@ export default function Plan(p: Props) {
                   <span className="text-lg font-semibold">{e(d.kcal)} <span className="text-xs font-normal text-muted">{u}</span></span>
                 </div>
                 <div className="mt-1 flex justify-between text-xs text-muted">
-                  <span>{CLASS_LABEL[d.class] ?? d.class} day</span>
+                  <span>{CLASS_LABEL[d.class] ?? d.class} fuel day</span>
                   <span><span style={{ color: 'var(--protein)' }}>P {d.protein}</span> · <span style={{ color: 'var(--carbs)' }}>C {d.carbs}</span> · <span style={{ color: 'var(--fat)' }}>F {d.fat}</span> g</span>
                 </div>
               </li>

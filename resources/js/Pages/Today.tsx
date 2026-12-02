@@ -34,7 +34,7 @@ interface Props {
   nudge: { lowDays: number; loggedDays: number; gapKcal: number; gapProtein: number; adds: { name: string; grams: number; unit: string; kcal: number; protein: number }[] } | null
 }
 
-const CLASS_LABEL: Record<string, string> = { rest: 'Rest day', light: 'Light day', moderate: 'Moderate day', high: 'High day', very_high: 'Very high day' }
+const CLASS_LABEL: Record<string, string> = { rest: 'Rest fuel day', light: 'Light fuel day', moderate: 'Moderate fuel day', high: 'High fuel day', very_high: 'Very high fuel day' }
 const shift = (ymd: string, d: number) => { const t = new Date(`${ymd}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10) }
 const prettyDate = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' })
 
@@ -72,7 +72,7 @@ export default function Today(p: Props) {
           </div>
           {!p.isToday ? <Link href={`/?date=${shift(p.date, 1)}`} aria-label="Next day" className="grid size-11 place-items-center rounded-full bg-surface">›</Link> : null}
         </div>
-        {p.dayClass ? <span className="rounded-full bg-raised px-3 py-1 text-sm text-accent">{CLASS_LABEL[p.dayClass] ?? p.dayClass}</span> : null}
+        {p.dayClass ? <span title="How much energy today's training costs, which sets your carbs. Low-volume lifting is light on this scale even when it feels heavy." className="rounded-full bg-raised px-3 py-1 text-sm text-accent">{CLASS_LABEL[p.dayClass] ?? p.dayClass}</span> : null}
       </header>
 
       <div className="mt-3"><CalorieRing eaten={ringKcal} target={p.target.kcal} unit={unit} calibrating={p.calibrating} /></div>

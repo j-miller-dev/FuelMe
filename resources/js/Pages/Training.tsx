@@ -35,7 +35,7 @@ export default function Training({ template, catalogue, recent, today, week, kg,
             <li key={d} className="rounded-2xl bg-surface p-3">
               <div className="flex items-center gap-2">
                 <h2 className="flex-1 font-semibold">{DAY_LABEL[d]}</h2>
-                {w ? <span className="rounded-full bg-raised px-2 py-0.5 text-xs text-accent">{CLASS_LABEL[w.class] ?? w.class}</span> : null}
+                {w ? <span className="rounded-full bg-raised px-2 py-0.5 text-xs text-accent">{CLASS_LABEL[w.class] ?? w.class} fuel</span> : null}
                 <button onClick={() => setSheet({ kind: 'template', day: d })} aria-label={`Add a session on ${DAY_LABEL[d]}`} className="size-11 rounded-full bg-raised text-lg">+</button>
               </div>
               {rows.length === 0 ? <p className="text-sm text-muted">Rest</p> : (
